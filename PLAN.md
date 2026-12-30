@@ -3,7 +3,8 @@
 A public, static reading site for the papers that shaped AI. Curated timelines
 run from earliest to latest, and a separate "Fresh" feed refreshes live.
 
-Status: planned 2026-12-28. Session 1 done 2026-12-30. Next: Session 2.
+Status: planned 2026-12-28. Session 1 done 2026-12-30. Session 2 built
+2026-12-30, waiting for your review of the paper list. Next: Session 3.
 
 ## Decisions
 
@@ -147,6 +148,28 @@ that fail for the right reason, implementation, then a suggested commit.
 - Integration test: the real `papers.json` passes validation.
 - **Done when:** there are 60-80 papers, every link is checked, and you have
   reviewed the list. Links that block scripts are checked by hand and listed.
+
+**Result, 2026-12-30:** 77 papers. `npm run check-links` matched 68 with their
+sources and found none broken. It cannot read the other 9:
+
+| Paper | How it was checked |
+|---|---|
+| `logical-calculus` | PDF first page (a 1990 reprint); 1943 date from Crossref |
+| `perceptron` | Crossref only. The APA page blocks scripts: **open it yourself** |
+| `back-propagating-errors` | PDF read by eye; it is a scan |
+| `deep-belief-nets` | PDF first page (author's copy); date from Crossref |
+| `gradient-based-learning-documents` | PDF first page |
+| `lstm` | PDF first page; month and authors from Crossref |
+| `gpt-2` | PDF first page; date from OpenAI's announcement |
+| `term-specificity` | PDF first page (a reprint); author from Crossref |
+| `alphago` | PDF first page; date from Nature's page |
+
+- arXiv is checked through its API, not its web pages: `robots.txt` asks for 15
+  seconds between page visits, and the API returns 50 papers per request.
+- The LeCun, LSTM and McCulloch PDFs are course copies on university sites, so
+  they are the links most likely to disappear.
+- Left out to stay under 80: VGG, T5, StyleGAN, DiT, DrQA, STaR, SWE-agent,
+  Deep Compression, QLoRA.
 
 ### Session 3: catalog and progress logic
 - Unit tests for sorting (mixed date precision, ties), search (case, accents,

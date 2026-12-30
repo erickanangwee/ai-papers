@@ -1,25 +1,178 @@
 {
   "tracks": [
     {
+      "id": "foundations",
+      "name": "Neural network foundations",
+      "blurb": "How simple artificial neurons became networks that learn.",
+      "keywords": ["neural network", "optimizer", "backpropagation", "regularization"]
+    },
+    {
       "id": "vision",
       "name": "Vision",
       "blurb": "How networks learned to recognize what is in an image.",
-      "keywords": ["image recognition", "object detection", "segmentation"]
+      "keywords": ["image recognition", "image classification", "object detection", "segmentation"]
     },
     {
       "id": "transformers",
       "name": "Sequence models to transformers",
       "blurb": "From reading one word at a time to attending to everything at once.",
-      "keywords": ["attention", "transformer"]
+      "keywords": ["attention", "transformer", "recurrent", "state space model"]
     },
     {
       "id": "llms",
       "name": "LLMs and scaling",
       "blurb": "What happened when language models got much bigger.",
-      "keywords": ["language model", "scaling", "pretraining"]
+      "keywords": ["language model", "scaling", "pretraining", "pre-training"]
+    },
+    {
+      "id": "alignment",
+      "name": "Alignment",
+      "blurb": "Getting models to do what people actually want.",
+      "keywords": ["alignment", "human feedback", "rlhf", "safety", "preference"]
+    },
+    {
+      "id": "reasoning",
+      "name": "Reasoning",
+      "blurb": "Teaching models to work through a problem before answering.",
+      "keywords": ["reasoning", "chain of thought", "chain-of-thought", "test-time"]
+    },
+    {
+      "id": "agents",
+      "name": "Agents and tool use",
+      "blurb": "Models that act: searching, calling tools and fixing code.",
+      "keywords": ["agent", "tool use", "function calling", "web browsing"]
+    },
+    {
+      "id": "retrieval",
+      "name": "Retrieval",
+      "blurb": "Finding the right text and handing it to a model.",
+      "keywords": ["retrieval", "rag", "embedding", "search"]
+    },
+    {
+      "id": "diffusion",
+      "name": "Generative images and diffusion",
+      "blurb": "Learning to make images, from adversaries to denoising.",
+      "keywords": ["diffusion", "image generation", "text-to-image", "generative adversarial"]
+    },
+    {
+      "id": "multimodal",
+      "name": "Multimodal",
+      "blurb": "Connecting language with images, video and sound.",
+      "keywords": ["multimodal", "vision-language", "speech", "video"]
+    },
+    {
+      "id": "rl",
+      "name": "Reinforcement learning",
+      "blurb": "Learning by trial, error and reward.",
+      "keywords": ["reinforcement learning", "reward", "policy", "self-play"]
+    },
+    {
+      "id": "efficiency",
+      "name": "Efficiency",
+      "blurb": "Doing the same work with less memory, time and money.",
+      "keywords": ["efficient", "quantization", "distillation", "mixture of experts", "inference"]
     }
   ],
   "papers": [
+    {
+      "id": "logical-calculus",
+      "track": "foundations",
+      "title": "A Logical Calculus of the Ideas Immanent in Nervous Activity",
+      "authors": "McCulloch and Pitts",
+      "date": "1943-12",
+      "url": "https://www.cs.cmu.edu/~epxing/Class/10715/reading/McCulloch.and.Pitts.pdf",
+      "why": "Described neurons as simple logic units and showed that networks of them can compute, the starting point for artificial neural networks."
+    },
+    {
+      "id": "perceptron",
+      "track": "foundations",
+      "title": "The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain",
+      "authors": "Rosenblatt",
+      "date": "1958",
+      "url": "https://doi.org/10.1037/h0042519",
+      "why": "Proposed a neuron-like model that learns from experience instead of being programmed with fixed rules."
+    },
+    {
+      "id": "back-propagating-errors",
+      "track": "foundations",
+      "title": "Learning representations by back-propagating errors",
+      "authors": "Rumelhart et al.",
+      "date": "1986-10-09",
+      "url": "https://www.cs.toronto.edu/~hinton/absps/naturebp.pdf",
+      "why": "Showed that backpropagation lets hidden layers learn useful features. Neural networks are still trained this way."
+    },
+    {
+      "id": "deep-belief-nets",
+      "track": "foundations",
+      "title": "A fast learning algorithm for deep belief nets",
+      "authors": "Hinton et al.",
+      "date": "2006-07",
+      "url": "https://www.cs.toronto.edu/~hinton/absps/fastnc.pdf",
+      "why": "Trained a deep network one layer at a time, which revived interest in deep learning when deep networks were thought impractical."
+    },
+    {
+      "id": "dropout",
+      "track": "foundations",
+      "title": "Improving neural networks by preventing co-adaptation of feature detectors",
+      "authors": "Hinton et al.",
+      "date": "2012-07-03",
+      "url": "https://arxiv.org/abs/1207.0580",
+      "why": "Introduced dropout: randomly switching off units during training so that a network does not overfit."
+    },
+    {
+      "id": "adam",
+      "track": "foundations",
+      "title": "Adam: A Method for Stochastic Optimization",
+      "authors": "Kingma and Ba",
+      "date": "2014-12-22",
+      "url": "https://arxiv.org/abs/1412.6980",
+      "why": "Adapts the step size for each parameter. Adam and its variants became the usual choice for training deep networks."
+    },
+    {
+      "id": "batch-normalization",
+      "track": "foundations",
+      "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+      "authors": "Ioffe and Szegedy",
+      "date": "2015-02-11",
+      "url": "https://arxiv.org/abs/1502.03167",
+      "why": "Normalizing the inputs to each layer made training faster and far less sensitive to its settings."
+    },
+    {
+      "id": "gradient-based-learning-documents",
+      "track": "vision",
+      "title": "Gradient-Based Learning Applied to Document Recognition",
+      "authors": "LeCun et al.",
+      "date": "1998-11",
+      "url": "https://vision.stanford.edu/cs598_spring07/papers/Lecun98.pdf",
+      "why": "Showed convolutional networks reading handwriting, and set the pattern that later vision networks followed."
+    },
+    {
+      "id": "alexnet",
+      "track": "vision",
+      "title": "ImageNet Classification with Deep Convolutional Neural Networks",
+      "authors": "Krizhevsky et al.",
+      "date": "2012",
+      "url": "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+      "why": "AlexNet won the 2012 ImageNet contest by a wide margin and turned computer vision toward deep learning."
+    },
+    {
+      "id": "u-net",
+      "track": "vision",
+      "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+      "authors": "Ronneberger et al.",
+      "date": "2015-05-18",
+      "url": "https://arxiv.org/abs/1505.04597",
+      "why": "Its U-shaped design labels every pixel from few training images, and was later reused inside many diffusion models."
+    },
+    {
+      "id": "faster-r-cnn",
+      "track": "vision",
+      "title": "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks",
+      "authors": "Ren et al.",
+      "date": "2015-06-04",
+      "url": "https://arxiv.org/abs/1506.01497",
+      "why": "Made one network both propose and classify objects, removing the slowest step in object detection."
+    },
     {
       "id": "deep-residual-learning",
       "track": "vision",
@@ -28,6 +181,60 @@
       "date": "2015-12-10",
       "url": "https://arxiv.org/abs/1512.03385",
       "why": "Shortcut connections made networks of over 100 layers trainable, and they are now standard in deep models, including transformers."
+    },
+    {
+      "id": "vision-transformer",
+      "track": "vision",
+      "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+      "authors": "Dosovitskiy et al.",
+      "date": "2020-10-22",
+      "url": "https://arxiv.org/abs/2010.11929",
+      "why": "Treated an image as a sequence of patches and showed that, with enough data, a plain transformer can match convolutional networks."
+    },
+    {
+      "id": "segment-anything",
+      "track": "vision",
+      "title": "Segment Anything",
+      "authors": "Kirillov et al.",
+      "date": "2023-04-05",
+      "url": "https://arxiv.org/abs/2304.02643",
+      "why": "A promptable model, trained on over a billion masks, that can outline objects in kinds of images it was never trained on."
+    },
+    {
+      "id": "lstm",
+      "track": "transformers",
+      "title": "Long Short-Term Memory",
+      "authors": "Hochreiter and Schmidhuber",
+      "date": "1997-11",
+      "url": "https://deeplearning.cs.cmu.edu/F23/document/readings/LSTM.pdf",
+      "why": "Gave recurrent networks a memory that lasts over long sequences. LSTMs led language and speech work until transformers."
+    },
+    {
+      "id": "word2vec",
+      "track": "transformers",
+      "title": "Efficient Estimation of Word Representations in Vector Space",
+      "authors": "Mikolov et al.",
+      "date": "2013-01-16",
+      "url": "https://arxiv.org/abs/1301.3781",
+      "why": "word2vec made it cheap to learn word vectors from huge amounts of text, with related words close together."
+    },
+    {
+      "id": "align-and-translate",
+      "track": "transformers",
+      "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+      "authors": "Bahdanau et al.",
+      "date": "2014-09-01",
+      "url": "https://arxiv.org/abs/1409.0473",
+      "why": "Let a translator look back at the relevant source words for each word it writes: the attention idea behind transformers."
+    },
+    {
+      "id": "seq2seq",
+      "track": "transformers",
+      "title": "Sequence to Sequence Learning with Neural Networks",
+      "authors": "Sutskever et al.",
+      "date": "2014-09-10",
+      "url": "https://arxiv.org/abs/1409.3215",
+      "why": "Used one network to read a sequence and another to write one, a general recipe for translation and much more."
     },
     {
       "id": "attention-is-all-you-need",
@@ -39,6 +246,51 @@
       "why": "Introduced the transformer, which replaced recurrence with attention and became the basis of modern language models."
     },
     {
+      "id": "bert",
+      "track": "transformers",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "authors": "Devlin et al.",
+      "date": "2018-10-11",
+      "url": "https://arxiv.org/abs/1810.04805",
+      "why": "Pre-trained on unlabeled text using context from both sides, then adapted to many language tasks with little extra work."
+    },
+    {
+      "id": "mamba",
+      "track": "transformers",
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "authors": "Gu and Dao",
+      "date": "2023-12-01",
+      "url": "https://arxiv.org/abs/2312.00752",
+      "why": "A serious alternative to attention whose cost grows in line with sequence length instead of with its square."
+    },
+    {
+      "id": "neural-probabilistic-language-model",
+      "track": "llms",
+      "title": "A Neural Probabilistic Language Model",
+      "authors": "Bengio et al.",
+      "date": "2003",
+      "url": "https://www.jmlr.org/papers/v3/bengio03a.html",
+      "why": "Predicted the next word with a neural network and learned word vectors along the way, the ancestor of today's language models."
+    },
+    {
+      "id": "gpt-2",
+      "track": "llms",
+      "title": "Language Models are Unsupervised Multitask Learners",
+      "authors": "Radford et al.",
+      "date": "2019-02-14",
+      "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
+      "why": "GPT-2 showed that a model trained only to predict text starts to handle tasks it was never explicitly trained for."
+    },
+    {
+      "id": "scaling-laws",
+      "track": "llms",
+      "title": "Scaling Laws for Neural Language Models",
+      "authors": "Kaplan et al.",
+      "date": "2020-01-23",
+      "url": "https://arxiv.org/abs/2001.08361",
+      "why": "Found that loss falls predictably as models, data and compute grow, which made building bigger models a calculated bet."
+    },
+    {
       "id": "language-models-are-few-shot-learners",
       "track": "llms",
       "title": "Language Models are Few-Shot Learners",
@@ -46,6 +298,474 @@
       "date": "2020-05-28",
       "url": "https://arxiv.org/abs/2005.14165",
       "why": "GPT-3 showed that a large enough model can pick up a new task from a few examples in its prompt, without retraining."
+    },
+    {
+      "id": "chinchilla",
+      "track": "llms",
+      "title": "Training Compute-Optimal Large Language Models",
+      "authors": "Hoffmann et al.",
+      "date": "2022-03-29",
+      "url": "https://arxiv.org/abs/2203.15556",
+      "why": "Showed that large models of the time were undertrained, and that data should grow in step with model size."
+    },
+    {
+      "id": "llama",
+      "track": "llms",
+      "title": "LLaMA: Open and Efficient Foundation Language Models",
+      "authors": "Touvron et al.",
+      "date": "2023-02-27",
+      "url": "https://arxiv.org/abs/2302.13971",
+      "why": "Strong models trained only on public data. Their release to researchers set off a wave of open model development."
+    },
+    {
+      "id": "concrete-problems-ai-safety",
+      "track": "alignment",
+      "title": "Concrete Problems in AI Safety",
+      "authors": "Amodei et al.",
+      "date": "2016-06-21",
+      "url": "https://arxiv.org/abs/1606.06565",
+      "why": "Turned broad worries about AI accidents into five practical research problems, including reward hacking."
+    },
+    {
+      "id": "rl-from-human-preferences",
+      "track": "alignment",
+      "title": "Deep reinforcement learning from human preferences",
+      "authors": "Christiano et al.",
+      "date": "2017-06-12",
+      "url": "https://arxiv.org/abs/1706.03741",
+      "why": "Learned goals from people choosing between pairs of behaviors, the method later used to train chat assistants."
+    },
+    {
+      "id": "instructgpt",
+      "track": "alignment",
+      "title": "Training language models to follow instructions with human feedback",
+      "authors": "Ouyang et al.",
+      "date": "2022-03-04",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "why": "InstructGPT used human feedback to turn a text predictor into a model that follows instructions, leading toward ChatGPT."
+    },
+    {
+      "id": "constitutional-ai",
+      "track": "alignment",
+      "title": "Constitutional AI: Harmlessness from AI Feedback",
+      "authors": "Bai et al.",
+      "date": "2022-12-15",
+      "url": "https://arxiv.org/abs/2212.08073",
+      "why": "Trained a model to critique and revise itself against written principles, instead of relying on human labels of harmful output."
+    },
+    {
+      "id": "dpo",
+      "track": "alignment",
+      "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+      "authors": "Rafailov et al.",
+      "date": "2023-05-29",
+      "url": "https://arxiv.org/abs/2305.18290",
+      "why": "Trained directly on human preferences without a separate reward model or reinforcement learning, making alignment much simpler."
+    },
+    {
+      "id": "sleeper-agents",
+      "track": "alignment",
+      "title": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+      "authors": "Hubinger et al.",
+      "date": "2024-01-10",
+      "url": "https://arxiv.org/abs/2401.05566",
+      "why": "Showed that deliberately planted hidden behavior can survive standard safety training, a warning against trusting that training alone."
+    },
+    {
+      "id": "chain-of-thought",
+      "track": "reasoning",
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "authors": "Wei et al.",
+      "date": "2022-01-28",
+      "url": "https://arxiv.org/abs/2201.11903",
+      "why": "Showing a large model worked examples with intermediate steps makes it far better at multi-step problems."
+    },
+    {
+      "id": "self-consistency",
+      "track": "reasoning",
+      "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+      "authors": "Wang et al.",
+      "date": "2022-03-21",
+      "url": "https://arxiv.org/abs/2203.11171",
+      "why": "Sampling several lines of reasoning and taking the most common answer beats trusting a single one."
+    },
+    {
+      "id": "tree-of-thoughts",
+      "track": "reasoning",
+      "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+      "authors": "Yao et al.",
+      "date": "2023-05-17",
+      "url": "https://arxiv.org/abs/2305.10601",
+      "why": "Let a model explore, judge and abandon partial solutions, bringing classic search to language models."
+    },
+    {
+      "id": "lets-verify-step-by-step",
+      "track": "reasoning",
+      "title": "Let's Verify Step by Step",
+      "authors": "Lightman et al.",
+      "date": "2023-05-31",
+      "url": "https://arxiv.org/abs/2305.20050",
+      "why": "On hard math, feedback on each reasoning step worked better than feedback on the final answer alone."
+    },
+    {
+      "id": "test-time-compute",
+      "track": "reasoning",
+      "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
+      "authors": "Snell et al.",
+      "date": "2024-08-06",
+      "url": "https://arxiv.org/abs/2408.03314",
+      "why": "Showed that letting a model think longer can help more than making the model bigger."
+    },
+    {
+      "id": "deepseek-r1",
+      "track": "reasoning",
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "authors": "DeepSeek-AI et al.",
+      "date": "2025-01-22",
+      "url": "https://arxiv.org/abs/2501.12948",
+      "why": "Showed that strong reasoning can emerge from reinforcement learning, and shared the recipe and models openly."
+    },
+    {
+      "id": "webgpt",
+      "track": "agents",
+      "title": "WebGPT: Browser-assisted question-answering with human feedback",
+      "authors": "Nakano et al.",
+      "date": "2021-12-17",
+      "url": "https://arxiv.org/abs/2112.09332",
+      "why": "Taught a language model to search the web and cite what it found, an early form of today's browsing assistants."
+    },
+    {
+      "id": "react",
+      "track": "agents",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "authors": "Yao et al.",
+      "date": "2022-10-06",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "why": "Alternated thinking with acting, so each result informs the next step. Many agents still use this loop."
+    },
+    {
+      "id": "toolformer",
+      "track": "agents",
+      "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+      "authors": "Schick et al.",
+      "date": "2023-02-09",
+      "url": "https://arxiv.org/abs/2302.04761",
+      "why": "A model taught itself when to call tools such as a calculator or search engine, with only a few examples of each."
+    },
+    {
+      "id": "reflexion",
+      "track": "agents",
+      "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+      "authors": "Shinn et al.",
+      "date": "2023-03-20",
+      "url": "https://arxiv.org/abs/2303.11366",
+      "why": "Agents write notes on what went wrong and use them on the next try, improving without any retraining."
+    },
+    {
+      "id": "generative-agents",
+      "track": "agents",
+      "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+      "authors": "Park et al.",
+      "date": "2023-04-07",
+      "url": "https://arxiv.org/abs/2304.03442",
+      "why": "Simulated characters that remember, reflect and plan, which made memory a central part of agent design."
+    },
+    {
+      "id": "swe-bench",
+      "track": "agents",
+      "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+      "authors": "Jimenez et al.",
+      "date": "2023-10-10",
+      "url": "https://arxiv.org/abs/2310.06770",
+      "why": "Tested models on real bugs from real projects, and became a standard yardstick for coding agents."
+    },
+    {
+      "id": "term-specificity",
+      "track": "retrieval",
+      "title": "A Statistical Interpretation of Term Specificity and Its Application in Retrieval",
+      "authors": "Spärck Jones",
+      "date": "1972",
+      "url": "https://www.staff.city.ac.uk/~sbrp622/idfpapers/ksj_orig.pdf",
+      "why": "Argued that rare words should count for more in search, the idea behind TF-IDF and still a strong baseline."
+    },
+    {
+      "id": "realm",
+      "track": "retrieval",
+      "title": "REALM: Retrieval-Augmented Language Model Pre-Training",
+      "authors": "Guu et al.",
+      "date": "2020-02-10",
+      "url": "https://arxiv.org/abs/2002.08909",
+      "why": "Trained a language model and its document retriever together, so knowledge can live outside the model's weights."
+    },
+    {
+      "id": "dense-passage-retrieval",
+      "track": "retrieval",
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "authors": "Karpukhin et al.",
+      "date": "2020-04-10",
+      "url": "https://arxiv.org/abs/2004.04906",
+      "why": "Showed that learned vectors can beat keyword matching at finding passages that answer a question."
+    },
+    {
+      "id": "rag",
+      "track": "retrieval",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "authors": "Lewis et al.",
+      "date": "2020-05-22",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "why": "Gave the technique its name: look up relevant text first, then write an answer based on it."
+    },
+    {
+      "id": "retro",
+      "track": "retrieval",
+      "title": "Improving language models by retrieving from trillions of tokens",
+      "authors": "Borgeaud et al.",
+      "date": "2021-12-08",
+      "url": "https://arxiv.org/abs/2112.04426",
+      "why": "Matched much larger models by looking things up in a huge text database instead of memorizing it."
+    },
+    {
+      "id": "lost-in-the-middle",
+      "track": "retrieval",
+      "title": "Lost in the Middle: How Language Models Use Long Contexts",
+      "authors": "Liu et al.",
+      "date": "2023-07-06",
+      "url": "https://arxiv.org/abs/2307.03172",
+      "why": "Found that models often miss facts in the middle of a long input, so what you retrieve and where you put it both matter."
+    },
+    {
+      "id": "vae",
+      "track": "diffusion",
+      "title": "Auto-Encoding Variational Bayes",
+      "authors": "Kingma and Welling",
+      "date": "2013-12-20",
+      "url": "https://arxiv.org/abs/1312.6114",
+      "why": "Introduced the variational autoencoder, which learns a compact space that new examples can be drawn from."
+    },
+    {
+      "id": "gan",
+      "track": "diffusion",
+      "title": "Generative Adversarial Networks",
+      "authors": "Goodfellow et al.",
+      "date": "2014-06-10",
+      "url": "https://arxiv.org/abs/1406.2661",
+      "why": "Set two networks against each other, one making fakes and one spotting them. It led image generation for years."
+    },
+    {
+      "id": "nonequilibrium-thermodynamics",
+      "track": "diffusion",
+      "title": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics",
+      "authors": "Sohl-Dickstein et al.",
+      "date": "2015-03-12",
+      "url": "https://arxiv.org/abs/1503.03585",
+      "why": "The original diffusion model: slowly destroy data with noise, then learn to reverse the process."
+    },
+    {
+      "id": "ddpm",
+      "track": "diffusion",
+      "title": "Denoising Diffusion Probabilistic Models",
+      "authors": "Ho et al.",
+      "date": "2020-06-19",
+      "url": "https://arxiv.org/abs/2006.11239",
+      "why": "Showed that diffusion can produce high-quality images, which started the shift away from GANs."
+    },
+    {
+      "id": "latent-diffusion",
+      "track": "diffusion",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+      "authors": "Rombach et al.",
+      "date": "2021-12-20",
+      "url": "https://arxiv.org/abs/2112.10752",
+      "why": "Ran diffusion in a compressed space, cutting its cost sharply. This is the method behind Stable Diffusion."
+    },
+    {
+      "id": "classifier-free-guidance",
+      "track": "diffusion",
+      "title": "Classifier-Free Diffusion Guidance",
+      "authors": "Ho and Salimans",
+      "date": "2022-07-26",
+      "url": "https://arxiv.org/abs/2207.12598",
+      "why": "A simple way to make images follow their prompt more closely, at the cost of some variety."
+    },
+    {
+      "id": "show-and-tell",
+      "track": "multimodal",
+      "title": "Show and Tell: A Neural Image Caption Generator",
+      "authors": "Vinyals et al.",
+      "date": "2014-11-17",
+      "url": "https://arxiv.org/abs/1411.4555",
+      "why": "Joined an image network to a language network to write captions, treating description as a kind of translation."
+    },
+    {
+      "id": "vqa",
+      "track": "multimodal",
+      "title": "VQA: Visual Question Answering",
+      "authors": "Agrawal et al.",
+      "date": "2015-05-03",
+      "url": "https://arxiv.org/abs/1505.00468",
+      "why": "Defined the task of answering open questions about an image and supplied a dataset to measure it."
+    },
+    {
+      "id": "dall-e",
+      "track": "multimodal",
+      "title": "Zero-Shot Text-to-Image Generation",
+      "authors": "Ramesh et al.",
+      "date": "2021-02-24",
+      "url": "https://arxiv.org/abs/2102.12092",
+      "why": "The first DALL-E: one transformer that treats text and image as a single stream and draws from a written prompt."
+    },
+    {
+      "id": "clip",
+      "track": "multimodal",
+      "title": "Learning Transferable Visual Models From Natural Language Supervision",
+      "authors": "Radford et al.",
+      "date": "2021-02-26",
+      "url": "https://arxiv.org/abs/2103.00020",
+      "why": "CLIP learned to match images with captions, so it can recognize things it was never given labels for."
+    },
+    {
+      "id": "flamingo",
+      "track": "multimodal",
+      "title": "Flamingo: a Visual Language Model for Few-Shot Learning",
+      "authors": "Alayrac et al.",
+      "date": "2022-04-29",
+      "url": "https://arxiv.org/abs/2204.14198",
+      "why": "Connected a vision model to a language model so that it could learn new visual tasks from a few examples in the prompt."
+    },
+    {
+      "id": "whisper",
+      "track": "multimodal",
+      "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "authors": "Radford et al.",
+      "date": "2022-12-06",
+      "url": "https://arxiv.org/abs/2212.04356",
+      "why": "Whisper used 680,000 hours of audio from the internet to make transcription that holds up in new conditions."
+    },
+    {
+      "id": "llava",
+      "track": "multimodal",
+      "title": "Visual Instruction Tuning",
+      "authors": "Liu et al.",
+      "date": "2023-04-17",
+      "url": "https://arxiv.org/abs/2304.08485",
+      "why": "LLaVA used text-only GPT-4 to write its training examples, an accessible recipe for assistants that can see."
+    },
+    {
+      "id": "temporal-differences",
+      "track": "rl",
+      "title": "Learning to predict by the methods of temporal differences",
+      "authors": "Sutton",
+      "date": "1988-08",
+      "url": "https://link.springer.com/article/10.1007/BF00115009",
+      "why": "Learned from the change between successive predictions instead of waiting for the final outcome."
+    },
+    {
+      "id": "q-learning",
+      "track": "rl",
+      "title": "Q-learning",
+      "authors": "Watkins and Dayan",
+      "date": "1992-05",
+      "url": "https://link.springer.com/article/10.1007/BF00992698",
+      "why": "Proved that an agent can learn the best actions from experience alone, without a model of its world."
+    },
+    {
+      "id": "dqn",
+      "track": "rl",
+      "title": "Playing Atari with Deep Reinforcement Learning",
+      "authors": "Mnih et al.",
+      "date": "2013-12-19",
+      "url": "https://arxiv.org/abs/1312.5602",
+      "why": "Learned to play Atari games directly from pixels, launching deep reinforcement learning."
+    },
+    {
+      "id": "alphago",
+      "track": "rl",
+      "title": "Mastering the game of Go with deep neural networks and tree search",
+      "authors": "Silver et al.",
+      "date": "2016-01-27",
+      "url": "https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf",
+      "why": "AlphaGo was the first program to beat a professional player at full-size Go without a handicap."
+    },
+    {
+      "id": "ppo",
+      "track": "rl",
+      "title": "Proximal Policy Optimization Algorithms",
+      "authors": "Schulman et al.",
+      "date": "2017-07-20",
+      "url": "https://arxiv.org/abs/1707.06347",
+      "why": "A stable method that is simple to implement. It became a default choice, including for training language models on feedback."
+    },
+    {
+      "id": "alphazero",
+      "track": "rl",
+      "title": "Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm",
+      "authors": "Silver et al.",
+      "date": "2017-12-05",
+      "url": "https://arxiv.org/abs/1712.01815",
+      "why": "One algorithm reached superhuman chess and shogi within 24 hours, given only the rules and games against itself."
+    },
+    {
+      "id": "muzero",
+      "track": "rl",
+      "title": "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model",
+      "authors": "Schrittwieser et al.",
+      "date": "2019-11-19",
+      "url": "https://arxiv.org/abs/1911.08265",
+      "why": "Planned ahead without being told the rules, by learning its own model of what matters."
+    },
+    {
+      "id": "distillation",
+      "track": "efficiency",
+      "title": "Distilling the Knowledge in a Neural Network",
+      "authors": "Hinton et al.",
+      "date": "2015-03-09",
+      "url": "https://arxiv.org/abs/1503.02531",
+      "why": "Trained a small model to copy a large one, now a standard way to make models cheap enough to run."
+    },
+    {
+      "id": "mixture-of-experts",
+      "track": "efficiency",
+      "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+      "authors": "Shazeer et al.",
+      "date": "2017-01-23",
+      "url": "https://arxiv.org/abs/1701.06538",
+      "why": "Used only a few expert sub-networks for each input, so a model can grow without a matching rise in cost."
+    },
+    {
+      "id": "switch-transformers",
+      "track": "efficiency",
+      "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+      "authors": "Fedus et al.",
+      "date": "2021-01-11",
+      "url": "https://arxiv.org/abs/2101.03961",
+      "why": "Simplified mixture-of-experts training enough to use it in transformers with over a trillion parameters."
+    },
+    {
+      "id": "lora",
+      "track": "efficiency",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "authors": "Hu et al.",
+      "date": "2021-06-17",
+      "url": "https://arxiv.org/abs/2106.09685",
+      "why": "Customized a large model by training a small add-on while the original stays frozen, putting fine-tuning within reach of many more people."
+    },
+    {
+      "id": "flashattention",
+      "track": "efficiency",
+      "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+      "authors": "Dao et al.",
+      "date": "2022-05-27",
+      "url": "https://arxiv.org/abs/2205.14135",
+      "why": "Sped up attention with no loss of accuracy by moving less data within the GPU, which made longer inputs practical."
+    },
+    {
+      "id": "speculative-decoding",
+      "track": "efficiency",
+      "title": "Fast Inference from Transformers via Speculative Decoding",
+      "authors": "Leviathan et al.",
+      "date": "2022-11-30",
+      "url": "https://arxiv.org/abs/2211.17192",
+      "why": "A small model drafts and the large model checks, which gives faster output without changing its distribution."
     }
   ]
 }

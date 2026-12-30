@@ -14,10 +14,10 @@ npm start
 Then open <http://localhost:3000>. Stop it with Ctrl+C.
 
 If port 3000 is in use, find the process with `netstat -ano | findstr :3000` and
-stop only that PID. If it was a copy of this server, use Ctrl+C in its terminal
-instead: `npm start` also runs a parent watcher process, which survives if you
-stop only the PID on the port, and starts the server again when `serve.mjs`
-changes.
+stop only that PID.
+
+Edits to the page, styles, scripts or data show up when you reload the browser.
+Restart the server only after changing `scripts/serve.mjs`.
 
 ## Test it
 
@@ -34,6 +34,18 @@ Add an entry to `papers` in `data/papers.json`:
 - `url` must start with `https://`.
 - `id` must be unique. Never change it later, because saved reading progress
   refers to it.
+- `authors` uses surnames: `A`, `A and B`, or `A et al.` for three or more.
+
+Then check it against its source. This needs the network and takes a few seconds:
+
+```bash
+npm run check-links
+```
+
+- `ok`: the title, authors and date match the source.
+- `by hand`: the link is a PDF, blocks scripts or lacks citation details. Open it
+  yourself. [PLAN.md](PLAN.md) lists the ones already reviewed.
+- `broken`: the link is dead, or its page disagrees with your entry. The command fails.
 
 ## Layout
 
@@ -43,4 +55,5 @@ Add an entry to `papers` in `data/papers.json`:
 | `data/papers.json` | Curated tracks and papers |
 | `src/catalog.js` | Validates the catalog |
 | `scripts/serve.mjs` | Local development server |
+| `scripts/check-links.mjs` | Compares each paper with its source |
 | `test/` | Automated tests |
