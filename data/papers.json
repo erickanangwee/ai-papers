@@ -1,0 +1,51 @@
+{
+  "tracks": [
+    {
+      "id": "vision",
+      "name": "Vision",
+      "blurb": "How networks learned to recognize what is in an image.",
+      "keywords": ["image recognition", "object detection", "segmentation"]
+    },
+    {
+      "id": "transformers",
+      "name": "Sequence models to transformers",
+      "blurb": "From reading one word at a time to attending to everything at once.",
+      "keywords": ["attention", "transformer"]
+    },
+    {
+      "id": "llms",
+      "name": "LLMs and scaling",
+      "blurb": "What happened when language models got much bigger.",
+      "keywords": ["language model", "scaling", "pretraining"]
+    }
+  ],
+  "papers": [
+    {
+      "id": "deep-residual-learning",
+      "track": "vision",
+      "title": "Deep Residual Learning for Image Recognition",
+      "authors": "He et al.",
+      "date": "2015-12-10",
+      "url": "https://arxiv.org/abs/1512.03385",
+      "why": "Shortcut connections made networks of over 100 layers trainable, and they are now standard in deep models, including transformers."
+    },
+    {
+      "id": "attention-is-all-you-need",
+      "track": "transformers",
+      "title": "Attention Is All You Need",
+      "authors": "Vaswani et al.",
+      "date": "2017-06-12",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "why": "Introduced the transformer, which replaced recurrence with attention and became the basis of modern language models."
+    },
+    {
+      "id": "language-models-are-few-shot-learners",
+      "track": "llms",
+      "title": "Language Models are Few-Shot Learners",
+      "authors": "Brown et al.",
+      "date": "2020-05-28",
+      "url": "https://arxiv.org/abs/2005.14165",
+      "why": "GPT-3 showed that a large enough model can pick up a new task from a few examples in its prompt, without retraining."
+    }
+  ]
+}

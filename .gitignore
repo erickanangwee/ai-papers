@@ -1,0 +1,4 @@
+node_modules/
+
+# Nothing here should need secrets, but this repo is public, so block them anyway.
+.env*

@@ -1,0 +1,192 @@
+# AI Papers: master plan
+
+A public, static reading site for the papers that shaped AI. Curated timelines
+run from earliest to latest, and a separate "Fresh" feed refreshes live.
+
+Status: planned 2026-12-28. Session 1 done 2026-12-30. Next: Session 2.
+
+## Decisions
+
+| Topic | Choice |
+|---|---|
+| Hosting | GitHub Pages, public static site |
+| Refresh | Separate Fresh feed; it never changes the curated timelines |
+| Launch scope | 60-80 papers in 12 tracks |
+| Look | Bright, bold gradients with an editorial feel |
+| Personal features | Read/unread, progress per track, search, "why it mattered" note |
+| Left out | Login, PDF hosting, personal notes, ratings |
+| Stack | Plain HTML, CSS and JavaScript; no build step or runtime dependencies |
+
+**Changed from the original question list:** FastAPI and SQLite are dropped,
+because GitHub Pages only serves files. A JSON file replaces the paper
+database, and the browser's `localStorage` holds reading progress.
+
+## Goals and constraints
+
+- Every curated paper links to a place where it can be read, free if possible.
+- Within a track, papers always appear from earliest to latest.
+- If the feed is down, the curated site still works fully.
+- Everything in the repo and on the site is public. No secrets, no personal data.
+- One person can maintain it: adding a paper means editing one JSON file.
+
+## Architecture
+
+```
+data/papers.json --> src/catalog.js --+
+ (curated, in git)   (sort, search)   |
+                                      +--> src/ui.js --> index.html + styles.css
+localStorage <-----> src/progress.js -+
+ (read marks)                         |
+Hugging Face API --> src/fresh.js ----+
+ (live, on refresh)  (validate, tag)
+```
+
+| Component | What it is | Why it is needed |
+|---|---|---|
+| `data/papers.json` | Tracks and papers | Single source of truth, reviewable in git diffs |
+| `src/catalog.js` | Pure validate, sort and search functions | Testable without a browser |
+| `src/progress.js` | Loads and saves read marks | Keeps storage failures away from the UI |
+| `src/fresh.js` | Fetches, validates and tags new papers | The only code that touches untrusted data |
+| `src/ui.js` | Builds the page | The only code that touches the DOM |
+| `scripts/serve.mjs` | Small local server on port 3000 | JavaScript modules do not load from `file://`; sends `no-store` to avoid stale code |
+| `scripts/check-links.mjs` | Checks each curated link | Finds dead or wrong links before you publish |
+
+### How refresh works
+
+The browser calls `https://huggingface.co/api/daily_papers?month=YYYY-MM&limit=100`
+for the current and previous month. Two months means the feed is not empty on
+the 1st. Results are deduplicated, limited to the last 30 days, sorted by
+upvotes and tagged with a track by keyword. Papers that match no track go under
+"Other". The last good result is cached with its time, so a failed refresh shows
+the older list, clearly labelled, plus the error.
+
+To promote a fresh paper into a timeline, add it to `data/papers.json`.
+
+### Evidence, checked 2026-12-28
+
+- Hugging Face allowed a cross-origin request from a `github.io` origin.
+- `month=` returned results sorted by upvotes. `limit` above 100 returned HTTP 400.
+- All 100 IDs in the sampled page were arXiv IDs.
+- The arXiv API sent no cross-origin header, so a browser cannot read it directly.
+- Semantic Scholar returned HTTP 429 without an API key.
+- arXiv asks for at most one API request every three seconds, encourages linking
+  to abstract pages, and restricts re-hosting PDFs.
+
+### Assumptions, not proven
+
+- The Hugging Face endpoint keeps its current shape. We have not found a
+  stability promise, so `fresh.js` checks every field it uses.
+- Upvotes are a fair signal of interest. They do not measure importance.
+- Your GitHub plan needs a public repo for Pages. Confirm in Session 6.
+
+### Alternatives rejected
+
+| Alternative | Why not |
+|---|---|
+| Scheduled GitHub Action that commits new papers | Refresh would not be live, it needs repo write access, and GitHub disables schedules after 60 days without activity in public repos |
+| arXiv as the feed | Needs a server or scheduled job, and has no popularity signal |
+| React | Adds a build step and dependencies this site does not need |
+| FastAPI and SQLite | Cannot run on GitHub Pages |
+
+**Main trade-off:** the feed depends on one provider and covers only papers its
+community submits. In return there is no server, key or scheduled job to maintain.
+
+## Data contract
+
+```json
+{
+  "tracks": [{ "id": "transformers", "name": "Sequence models to transformers",
+               "blurb": "...", "keywords": ["attention", "transformer"] }],
+  "papers": [{ "id": "attention-is-all-you-need", "track": "transformers",
+               "title": "Attention Is All You Need", "authors": "Vaswani et al.",
+               "date": "2017-06", "url": "https://arxiv.org/abs/1706.03762",
+               "why": "..." }]
+}
+```
+
+- `date` is `YYYY`, `YYYY-MM` or `YYYY-MM-DD`: the paper's first public release.
+  These strings sort correctly as text. Ties are broken by title.
+- Each paper has one track, which keeps progress counts unambiguous.
+- IDs are unique and never change, because read marks refer to them.
+
+**Tracks:** neural network foundations; vision; sequence models to transformers;
+LLMs and scaling; alignment; reasoning; agents and tool use; retrieval;
+generative images and diffusion; multimodal; reinforcement learning; efficiency.
+
+## Failure modes and hardening
+
+| Risk | Response |
+|---|---|
+| Feed text contains HTML or script | Insert with `textContent`, never `innerHTML` |
+| Feed supplies a hostile link | Ignore feed URLs; build arXiv links from IDs that match a strict pattern |
+| Injection gets through anyway | Content Security Policy: own scripts only, connections only to self and Hugging Face |
+| Feed is slow, down, rate limited or changes shape | Timeout, explicit error, cached list, curated site unaffected |
+| `localStorage` is blocked, full or corrupt | Site stays usable and says progress is not being saved |
+| Other projects on your `github.io` origin share storage | Prefix every key with `ai-papers:` |
+| Vivid colors hurt reading | Text contrast of at least 4.5:1, visible focus, reduced-motion support |
+
+Reading progress lives in one browser. It does not sync, and clearing site data
+erases it.
+
+## Sessions
+
+Run each one in a new session. Each follows the same order: design check, tests
+that fail for the right reason, implementation, then a suggested commit.
+
+### Session 1: scaffold and data contract
+- Create the folders, `package.json`, `.gitignore`, `README.md` and `serve.mjs`.
+- Unit tests for validation: missing field, bad date, duplicate ID, unknown
+  track, non-HTTPS URL. Then implement validation in `catalog.js`.
+- Add three sample papers.
+- **Done when:** `npm test` passes and port 3000 serves a placeholder page.
+
+### Session 2: curate the papers
+- Write `check-links.mjs`, spacing arXiv requests at least three seconds apart.
+- Fill the 12 tracks. Check title, authors and date against each source page;
+  do not rely on memory.
+- Integration test: the real `papers.json` passes validation.
+- **Done when:** there are 60-80 papers, every link is checked, and you have
+  reviewed the list. Links that block scripts are checked by hand and listed.
+
+### Session 3: catalog and progress logic
+- Unit tests for sorting (mixed date precision, ties), search (case, accents,
+  no results) and progress (empty track, removed paper, corrupt storage).
+- **Done when:** all logic passes without a browser.
+
+### Session 4: the interface
+- Agree palette, type and layout first, then build the hero, track navigation,
+  timelines, search, read toggles and progress.
+- Browser tests with Playwright (development only): order, links, search, and
+  read marks surviving a reload.
+- **Done when:** tests pass and it works at phone and desktop widths, by
+  keyboard, and with reduced motion.
+
+### Session 5: Fresh feed
+- Unit tests using a saved real response: deduplication, 30-day window,
+  January rollover, malformed entries, bad IDs, HTML in titles.
+- Browser tests for success, timeout, HTTP 429 and offline with a cached list.
+  Responses are simulated here because real failures cannot be triggered on demand.
+- One manual check against the live API.
+- **Done when:** Refresh works live and every failure leaves the site usable.
+
+### Session 6: publish
+- You create the GitHub repo and push. Confirm Pages plan requirements.
+- Add a workflow that runs tests, then deploys only the site files, with
+  minimal permissions.
+- **Done when:** the public URL works, including refresh, and a failing test
+  blocks deployment.
+
+### Session 7: clean-up
+- Run the `cleanup-session` skill against the table below.
+- Test the README steps from a fresh clone.
+
+## Resources to clean up
+
+Add a row in the session that creates the resource.
+
+| Where | What | Created in | How to remove |
+|---|---|---|---|
+| None yet | | | |
+
+Expected later: Playwright browsers (Session 4), the GitHub repo and Pages site
+(Session 6, normally kept).
