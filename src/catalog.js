@@ -1,8 +1,8 @@
-// What:  pure functions over the curated catalog. For now, validation only;
-//        sorting and search arrive in Session 3.
-// Why:   data/papers.json is edited by hand, so mistakes must be loud and early.
-// Where: used by the tests, and later by src/ui.js. No DOM, files or network
-//        here, so the same code runs in Node and in the browser.
+// What:  pure functions over the curated catalog: validate, sort and search.
+// Why:   data/papers.json is edited by hand, so mistakes must be loud and early,
+//        and order and search are easiest to trust when tested without a page.
+// Where: used by the tests, scripts/check-links.mjs and later src/ui.js. No DOM,
+//        files or network here, so the same code runs in Node and in the browser.
 
 const TRACK_TEXT = ['id', 'name', 'blurb'];
 const PAPER_TEXT = ['id', 'track', 'title', 'authors', 'date', 'url', 'why'];
@@ -75,4 +75,39 @@ export function validateCatalog(catalog) {
   ];
   if (problems.length > 0) throw new Error(`Invalid catalog:\n- ${problems.join('\n- ')}`);
   return catalog;
+}
+
+/** Folds case, accents and punctuation: "Spärck-Jones" -> "sparck jones". */
+export const plainText = (text) => text.normalize('NFKD').replace(/\p{M}/gu, '')
+  .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+/** Returns a new list, earliest first. Expects validated papers. */
+export function sortPapers(papers) {
+  // Dates compare as text, and "2015" sorts before "2015-12". The fixed 'en'
+  // locale gives every visitor the same order for ties.
+  return papers.toSorted((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    return a.title.localeCompare(b.title, 'en');
+  });
+}
+
+// One searchable string per paper. The id is included because it often holds the
+// common name ("ppo"). Only the year of the date is, or "12" would match December.
+// Every word follows a space, so a term can be matched at the start of a word. The
+// newline between fields stops a phrase from matching across two of them.
+const searchText = ({ id, title, authors, why, date }) =>
+  [id, title, authors, why, date.slice(0, 4)].map((field) => ` ${plainText(field)}`).join('\n');
+
+/**
+ * Returns the papers that contain every word of the query, in their given order.
+ * Words match from their start, so "go" does not find "algorithm". A hyphenated
+ * word matches as a phrase. A query with no letters or digits matches everything.
+ */
+export function searchPapers(papers, query) {
+  if (typeof query !== 'string') throw new TypeError('query must be text');
+  const terms = query.split(/\s+/).map(plainText).filter(Boolean);
+  return papers.filter((paper) => {
+    const text = searchText(paper);
+    return terms.every((term) => text.includes(` ${term}`));
+  });
 }

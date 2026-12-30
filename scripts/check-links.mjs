@@ -11,7 +11,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { validateCatalog } from '../src/catalog.js';
+import { plainText, validateCatalog } from '../src/catalog.js';
 
 const ARXIV_API = 'https://export.arxiv.org/api/query';
 const ARXIV_BATCH = 50;
@@ -27,23 +27,19 @@ const decode = (text) => text
     name ? ENTITIES[name] ?? whole : String.fromCodePoint(dec ? Number(dec) : parseInt(hex, 16)))
   .replace(/\s+/g, ' ').trim();
 
-// "Réjean" -> "rejean": sources disagree about accents, case and punctuation.
-const plain = (text) => text.normalize('NFKD').replace(/\p{M}/gu, '')
-  .toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-
 // "A", "A and B", or "A et al." for three or more. Names are surnames.
 function authorsMatch(listed, found) {
   const names = listed.replace(/ et al\.$/, '').split(' and ');
   const countOk = listed.endsWith(' et al.')
     ? names.length === 1 && found.length > 2
     : names.length === found.length;
-  return countOk && names.every((name, i) => plain(found[i]).includes(plain(name)));
+  return countOk && names.every((name, i) => plainText(found[i]).includes(plainText(name)));
 }
 
 /** Lists the ways a catalog paper disagrees with its source. */
 export function compare(paper, source) {
   return [
-    ...(plain(paper.title) === plain(source.title) ? [] : [`title is "${source.title}"`]),
+    ...(plainText(paper.title) === plainText(source.title) ? [] : [`title is "${source.title}"`]),
     ...(authorsMatch(paper.authors, source.authors) ? []
       : [`authors are ${source.authors.slice(0, 3).join('; ')} (${source.authors.length} in all)`]),
     // "2014" agrees with "2014-12-22", but claiming a day the source lacks does not.

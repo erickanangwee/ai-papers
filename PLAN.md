@@ -3,8 +3,8 @@
 A public, static reading site for the papers that shaped AI. Curated timelines
 run from earliest to latest, and a separate "Fresh" feed refreshes live.
 
-Status: planned 2026-12-28. Session 1 done 2026-12-30. Session 2 built
-2026-12-30, waiting for your review of the paper list. Next: Session 3.
+Status: planned 2026-12-28. Session 1 done 2026-12-30. Session 2 done
+2026-12-30, paper list approved. Session 3 done 2026-12-30. Next: Session 4.
 
 ## Decisions
 
@@ -175,6 +175,18 @@ sources and found none broken. It cannot read the other 9:
 - Unit tests for sorting (mixed date precision, ties), search (case, accents,
   no results) and progress (empty track, removed paper, corrupt storage).
 - **Done when:** all logic passes without a browser.
+
+**Result, 2026-12-30:** sorting and search are in `catalog.js`, read marks in
+`progress.js`. All tests run in Node, without a browser.
+
+- Search looks at the ID, title, authors, note and year. Every word must match,
+  from the start of a word.
+- `loadRead` and `saveRead` return a status (`ok`, `corrupt` or `unavailable`).
+  Session 4 must turn it into a visible message.
+- **For Session 4:** two open tabs can overwrite each other's marks. Reload them
+  on the browser's `storage` event, and test it with two pages.
+- Known gap: "ResNet", "ViT" and "MoE" find nothing, because those names are not
+  in the data. Mention them in the papers' `why` notes to fix it.
 
 ### Session 4: the interface
 - Agree palette, type and layout first, then build the hero, track navigation,

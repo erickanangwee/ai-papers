@@ -53,7 +53,8 @@ npm run check-links
 |---|---|
 | `index.html` | The page (a placeholder for now) |
 | `data/papers.json` | Curated tracks and papers |
-| `src/catalog.js` | Validates the catalog |
+| `src/catalog.js` | Validates, sorts and searches the catalog |
+| `src/progress.js` | Loads, saves and counts read marks |
 | `scripts/serve.mjs` | Local development server |
 | `scripts/check-links.mjs` | Compares each paper with its source |
 | `test/` | Automated tests |
