@@ -2,14 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- Allow only what the page uses, all from this site. If text from a future feed
+       ever got through as HTML, the browser would still refuse to run it. GitHub
+       Pages cannot send headers, so the policy is a meta tag, before anything loads. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI Papers</title>
+  <title>The papers that shaped AI</title>
+  <meta name="description" content="Landmark AI papers in timelines, from earliest to latest, each with a note on why it mattered.">
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/ui.js"></script>
 </head>
 <body>
-  <!-- Placeholder. The real interface is built in Session 4. -->
-  <main>
-    <h1>AI Papers</h1>
-    <p>The papers that shaped AI, from earliest to latest. Coming soon.</p>
-  </main>
+  <a class="skip" href="#papers">Skip to papers</a>
+
+  <!-- src/ui.js fills in everything that depends on the data. -->
+  <header class="hero">
+    <div class="intro">
+      <h1>The papers that shaped AI</h1>
+      <p id="summary">Loading papers…</p>
+      <noscript><p>This page needs JavaScript to show the papers.</p></noscript>
+      <p id="problem" class="notice" role="alert" hidden></p>
+      <form id="search-form" role="search">
+        <label for="search">Search papers</label>
+        <input id="search" type="search" autocomplete="off" placeholder="Title, author, topic or year">
+        <p id="search-status" role="status"></p>
+      </form>
+    </div>
+    <nav id="map" aria-label="Tracks"></nav>
+  </header>
+
+  <main id="papers" tabindex="-1"></main>
 </body>
 </html>

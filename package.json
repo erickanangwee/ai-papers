@@ -8,6 +8,10 @@
   "scripts": {
     "start": "node scripts/serve.mjs",
     "test": "node --test",
+    "test:browser": "playwright test",
     "check-links": "node scripts/check-links.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
   }
 }

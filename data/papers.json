@@ -180,7 +180,7 @@
       "authors": "He et al.",
       "date": "2015-12-10",
       "url": "https://arxiv.org/abs/1512.03385",
-      "why": "Shortcut connections made networks of over 100 layers trainable, and they are now standard in deep models, including transformers."
+      "why": "Introduced ResNet, whose shortcut connections made networks of over 100 layers trainable. They are now standard in deep models, including transformers."
     },
     {
       "id": "vision-transformer",
@@ -189,7 +189,7 @@
       "authors": "Dosovitskiy et al.",
       "date": "2020-10-22",
       "url": "https://arxiv.org/abs/2010.11929",
-      "why": "Treated an image as a sequence of patches and showed that, with enough data, a plain transformer can match convolutional networks."
+      "why": "Introduced the Vision Transformer (ViT), which treats an image as a sequence of patches, and showed that, with enough data, a plain transformer can match convolutional networks."
     },
     {
       "id": "segment-anything",
@@ -729,7 +729,7 @@
       "authors": "Shazeer et al.",
       "date": "2017-01-23",
       "url": "https://arxiv.org/abs/1701.06538",
-      "why": "Used only a few expert sub-networks for each input, so a model can grow without a matching rise in cost."
+      "why": "Used only a few expert sub-networks for each input, a design known as MoE, so a model can grow without a matching rise in cost."
     },
     {
       "id": "switch-transformers",

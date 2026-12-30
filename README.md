@@ -5,7 +5,8 @@ to latest. See [PLAN.md](PLAN.md) for the design and progress.
 
 ## Run it
 
-You need Node.js 24.2 or newer. There is nothing to install.
+You need Node.js 24.2 or newer. Running the site needs no
+install step; only the browser tests do.
 
 ```bash
 npm start
@@ -23,6 +24,19 @@ Restart the server only after changing `scripts/serve.mjs`.
 
 ```bash
 npm test
+```
+
+This covers the logic, data and server. The browser tests need a one-time setup:
+
+```bash
+npm ci
+npx playwright install chromium
+```
+
+Then run them. They start their own server, so port 3000 can stay in use:
+
+```bash
+npm run test:browser
 ```
 
 ## Add a paper
@@ -51,10 +65,14 @@ npm run check-links
 
 | Path | Purpose |
 |---|---|
-| `index.html` | The page (a placeholder for now) |
+| `index.html` | The page skeleton and its security policy |
+| `styles.css` | The whole look of the site |
+| `fonts/` | The Bricolage Grotesque font and its license |
 | `data/papers.json` | Curated tracks and papers |
 | `src/catalog.js` | Validates, sorts and searches the catalog |
 | `src/progress.js` | Loads, saves and counts read marks |
+| `src/ui.js` | Builds the page; the only file that touches the DOM |
 | `scripts/serve.mjs` | Local development server |
 | `scripts/check-links.mjs` | Compares each paper with its source |
-| `test/` | Automated tests |
+| `test/` | Logic, data and server tests |
+| `e2e/` | Browser tests, set up by `playwright.config.js` |

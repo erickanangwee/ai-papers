@@ -15,6 +15,8 @@ before(async () => {
   await mkdir(join(root, 'src'));
   await writeFile(join(root, 'index.html'), '<h1>home</h1>');
   await writeFile(join(root, 'src', 'app.js'), 'export {};');
+  await mkdir(join(root, 'fonts'));
+  await writeFile(join(root, 'fonts', 'text.woff2'), 'font');
   await writeFile(join(root, 'PLAN.md'), 'private');
   server = createSiteServer(root);
   // Port 0 asks the OS for any free port, so tests never clash with port 3000.
@@ -47,6 +49,12 @@ test('serves modules with a JavaScript type, which browsers require', async () =
   const { status, headers } = await send('/src/app.js');
   assert.equal(status, 200);
   assert.equal(headers['content-type'], 'text/javascript; charset=utf-8');
+});
+
+test('serves fonts with a font type', async () => {
+  const { status, headers } = await send('/fonts/text.woff2');
+  assert.equal(status, 200);
+  assert.equal(headers['content-type'], 'font/woff2');
 });
 
 test('shows an edited file on the next request', async () => {

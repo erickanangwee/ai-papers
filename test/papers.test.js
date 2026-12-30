@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { searchPapers, sortPapers, validateCatalog } from '../src/catalog.js';
+import { searchPapers, validateCatalog } from '../src/catalog.js';
 
 const load = async () =>
   JSON.parse(await readFile(join(import.meta.dirname, '..', 'data', 'papers.json'), 'utf8'));
@@ -30,8 +30,12 @@ test('no paper is listed twice under different ids', async () => {
 
 test('common names find their paper in the real catalog', async () => {
   const { papers } = await load();
-  for (const id of ['lstm', 'ppo', 'dqn', 'gpt-2', 'dall-e', 'rag', 'alexnet']) {
-    const found = searchPapers(sortPapers(papers), id).map((paper) => paper.id);
-    assert.ok(found.includes(id), `"${id}" found: ${found}`);
+  const names = {
+    LSTM: 'lstm', PPO: 'ppo', DQN: 'dqn', 'GPT-2': 'gpt-2', 'DALL-E': 'dall-e', RAG: 'rag', AlexNet: 'alexnet',
+    ResNet: 'deep-residual-learning', ViT: 'vision-transformer', MoE: 'mixture-of-experts',
+  };
+  for (const [name, id] of Object.entries(names)) {
+    const found = searchPapers(papers, name).map((paper) => paper.id);
+    assert.ok(found.includes(id), `"${name}" found: ${found}`);
   }
 });

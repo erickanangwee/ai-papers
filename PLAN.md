@@ -4,7 +4,8 @@ A public, static reading site for the papers that shaped AI. Curated timelines
 run from earliest to latest, and a separate "Fresh" feed refreshes live.
 
 Status: planned 2026-12-28. Session 1 done 2026-12-30. Session 2 done
-2026-12-30, paper list approved. Session 3 done 2026-12-30. Next: Session 4.
+2026-12-30, paper list approved. Session 3 done 2026-12-30. Session 4
+done 2026-12-30. Next: Session 5.
 
 ## Decisions
 
@@ -185,8 +186,8 @@ sources and found none broken. It cannot read the other 9:
   Session 4 must turn it into a visible message.
 - **For Session 4:** two open tabs can overwrite each other's marks. Reload them
   on the browser's `storage` event, and test it with two pages.
-- Known gap: "ResNet", "ViT" and "MoE" find nothing, because those names are not
-  in the data. Mention them in the papers' `why` notes to fix it.
+- Common names must appear in the data to be found, so "ResNet", "ViT" and "MoE"
+  were added to those papers' `why` notes.
 
 ### Session 4: the interface
 - Agree palette, type and layout first, then build the hero, track navigation,
@@ -195,6 +196,16 @@ sources and found none broken. It cannot read the other 9:
   read marks surviving a reload.
 - **Done when:** tests pass and it works at phone and desktop widths, by
   keyboard, and with reduced motion.
+
+**Result, 2026-12-30:** the interface works. 118 Node tests pass, and 18 browser
+tests pass at both 1280 and 390 pixels wide.
+
+- Look: "Bright line". The gradient appears only where it means time; everything
+  else is dark ink on white. The lowest text contrast calculated was 8:1. No
+  automated test covers contrast, so recheck it if the colors change.
+- Tested in Chromium only. Try Firefox and Safari by hand before publishing.
+- **For Session 5:** the security policy in `index.html` allows connections only
+  to this site. Add `https://huggingface.co` to `connect-src`.
 
 ### Session 5: Fresh feed
 - Unit tests using a saved real response: deduplication, 30-day window,
@@ -221,7 +232,7 @@ Add a row in the session that creates the resource.
 
 | Where | What | Created in | How to remove |
 |---|---|---|---|
-| None yet | | | |
+| `%LOCALAPPDATA%/ms-playwright` | Playwright test browser, 329 MB | Session 4 | `npx playwright uninstall`, before deleting `node_modules/` |
+| `node_modules/` | Playwright package, ignored by git | Session 4 | Delete the folder; `npm ci` restores it |
 
-Expected later: Playwright browsers (Session 4), the GitHub repo and Pages site
-(Session 6, normally kept).
+Expected later: the GitHub repo and Pages site (Session 6, normally kept).

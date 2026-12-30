@@ -1,0 +1,159 @@
+/* What:  the whole look of the site ("Bright line", chosen in Session 4).
+   Why:   the gradient appears only where it means time, on the map and beside each
+          timeline. Everything else is dark ink on white, so it stays easy to read.
+   Where: loaded by index.html. src/ui.js sets --at, a position from 0 to 1. */
+
+@font-face {
+  font-family: Bricolage;
+  src: url(fonts/bricolage-grotesque.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap; /* show text at once in a fallback font */
+}
+
+:root {
+  --ink: #06231f; /* at least 8:1 against every color in the gradient */
+  --quiet: #3d5551; /* 8:1 on white */
+  --line: #d3dbd9;
+  --time: #c6f432, #2be3a0 50%, #27c3ff; /* early to late */
+  --edge: clamp(20px, 5vw, 72px);
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+[hidden] { display: none !important; } /* or a display rule below would win */
+
+html { scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0 auto;
+  max-width: 1440px;
+  color: var(--ink);
+  background: #fff;
+  font: 1.0625rem/1.5 Bricolage, system-ui, sans-serif;
+}
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3 { text-wrap: balance; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 3px; }
+
+:focus-visible, .mark:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* The pill shows the checkbox's ring. Main takes focus only to move the reader. */
+.mark :focus-visible, main:focus-visible { outline: none; }
+
+.skip { position: absolute; left: var(--edge); top: -100px; padding: 8px 16px; background: #fff; }
+.skip:focus { top: 12px; }
+
+/* ---- Hero: title and search, beside the map ---- */
+
+.hero {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 56px;
+  align-items: center;
+  padding: clamp(28px, 5vw, 64px) var(--edge);
+}
+h1 { font-size: clamp(2.6rem, 4.8vw, 4.4rem); line-height: 1; letter-spacing: -0.025em; }
+#summary { margin-top: 20px; font-size: 1.15rem; }
+.notice { margin-top: 20px; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 12px; }
+
+#search-form { margin-top: 28px; }
+#search-form label { display: block; margin-bottom: 6px; font-weight: 600; }
+#search {
+  width: 100%;
+  padding: 12px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+#search::placeholder { color: var(--quiet); opacity: 1; }
+#search-status { min-height: 1.5em; margin-top: 8px; overflow-wrap: anywhere; }
+
+#map { padding: 24px 28px; border-radius: 20px; background: linear-gradient(90deg, var(--time)); font-size: 0.9rem; }
+#map a {
+  display: grid;
+  grid-template-columns: 178px 1fr;
+  gap: 16px;
+  align-items: center;
+  min-height: 34px;
+  line-height: 1.2;
+  text-decoration: none;
+}
+#map a:any-link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+#map a:focus-visible { outline-offset: 0; border-radius: 6px; }
+.dots, .axis { position: relative; height: 14px; margin: 0 7px; } /* half a dot at each end */
+.dots::before { content: ""; position: absolute; inset: 6.5px -7px auto; border-top: 1px solid; opacity: 0.35; }
+.dot { position: absolute; left: calc(var(--at) * 100%); width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--ink); }
+.axis { height: 1.3em; margin: 4px 7px 0 201px; }
+.axis span { position: absolute; left: calc(var(--at) * 100%); transform: translateX(-50%); }
+
+/* ---- Timelines ---- */
+
+main { padding: 24px var(--edge) 96px; }
+section { padding-top: 24px; }
+section + section { margin-top: 56px; }
+section header { max-width: 520px; margin-bottom: 24px; }
+h2 { font-size: clamp(1.9rem, 3.2vw, 2.5rem); line-height: 1.1; letter-spacing: -0.015em; }
+h2 + p { margin-top: 8px; }
+.count { margin-top: 14px; font-size: 0.95rem; }
+
+progress { display: block; appearance: none; width: 100%; height: 8px; margin-top: 6px; border: 0; background: var(--line); }
+/* Each browser needs its own rule: one unknown selector would void a shared one. */
+progress::-webkit-progress-bar { background: var(--line); }
+progress::-webkit-progress-value { background: var(--ink); }
+progress::-moz-progress-bar { background: var(--ink); }
+
+section ol { position: relative; }
+section ol::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 88px;
+  width: 12px;
+  border-radius: 6px;
+  background: linear-gradient(var(--time));
+}
+section li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; column-gap: 56px; padding: 18px 0; }
+section li p { max-width: 62ch; }
+time { font-size: 1.5rem; font-weight: 700; line-height: 1.2; text-align: right; }
+h3 { font-size: 1.35rem; font-weight: 650; line-height: 1.25; }
+.authors { margin: 4px 0 6px; color: var(--quiet); }
+
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: start;
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 18px 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.mark input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); cursor: inherit; }
+.mark:hover { background: #e9f9f2; }
+.mark:has(:checked) { background: var(--ink); color: #fff; }
+.mark :checked { accent-color: #2be3a0; }
+
+/* ---- Narrower screens ---- */
+
+@media (max-width: 980px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+
+@media (max-width: 640px) {
+  .searching #map { display: none; } /* or it pushes the results off the screen */
+  #map { padding: 18px 16px; }
+  #map a { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 6px 0; }
+  .axis { margin-left: 7px; }
+  .axis span:first-child { transform: translateX(-7px); }
+  .axis span:last-child { transform: translateX(calc(-100% + 7px)); }
+
+  section ol::before { left: 0; }
+  section li { grid-template-columns: minmax(0, 1fr); row-gap: 8px; padding-left: 32px; }
+  time { text-align: left; }
+}
