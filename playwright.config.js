@@ -7,6 +7,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
+  timeout: 15_000, // a passing test takes a few seconds, so fail well before the default 30
   forbidOnly: true, // a leftover test.only would silently skip everything else
   outputDir: 'node_modules/.cache/playwright', // already ignored by git
   projects: [

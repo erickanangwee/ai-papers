@@ -5,7 +5,7 @@ run from earliest to latest, and a separate "Fresh" feed refreshes live.
 
 Status: planned 2026-12-28. Session 1 done 2026-12-30. Session 2 done
 2026-12-30, paper list approved. Session 3 done 2026-12-30. Session 4
-done 2026-12-30. Next: Session 5.
+done 2026-12-30. Session 5 done 2026-12-30. Next: Session 6.
 
 ## Decisions
 
@@ -56,8 +56,8 @@ Hugging Face API --> src/fresh.js ----+
 ### How refresh works
 
 The browser calls `https://huggingface.co/api/daily_papers?month=YYYY-MM&limit=100`
-for the current and previous month. Two months means the feed is not empty on
-the 1st. Results are deduplicated, limited to the last 30 days, sorted by
+for each month the last 30 days touch: usually two, one on the 31st, three on
+1 March. It does this only when the reader clicks Refresh. Results are deduplicated, limited to the last 30 days, sorted by
 upvotes and tagged with a track by keyword. Papers that match no track go under
 "Other". The last good result is cached with its time, so a failed refresh shows
 the older list, clearly labelled, plus the error.
@@ -214,6 +214,21 @@ tests pass at both 1280 and 390 pixels wide.
   Responses are simulated here because real failures cannot be triggered on demand.
 - One manual check against the live API.
 - **Done when:** Refresh works live and every failure leaves the site usable.
+
+**Result, 2026-12-30:** the feed works. A live refresh showed 106 papers.
+
+- Nothing is requested until Refresh is clicked, so readers contact Hugging Face
+  only by choice. The security policy allows that one API address, not the whole site.
+- "Last 30 days" uses the day a paper was listed. The feed's `publishedAt` can be
+  later than that day, so it is not used.
+- A refresh with nothing usable, or with one failed month, counts as failed and
+  keeps the saved list. Malformed entries are left out and counted on the page.
+- Track tags are guesses: a title keyword counts five times a summary keyword.
+  Some are wrong (a driving paper was tagged Alignment). Improve them by editing
+  `keywords` in `data/papers.json`.
+- Search covers the timelines only. The feed has its own track menu.
+- A browser hides the status of an answer without a CORS header, so some rate
+  limits may read "couldn't be reached". Not seen live, because we did not trigger one.
 
 ### Session 6: publish
 - You create the GitHub repo and push. Confirm Pages plan requirements.

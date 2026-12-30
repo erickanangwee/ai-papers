@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <!-- Allow only what the page uses, all from this site. If text from a future feed
-       ever got through as HTML, the browser would still refuse to run it. GitHub
+  <!-- Allow only what the page uses: this site, plus one address for the
+       fresh papers (see src/fresh.js). If feed text ever got through as HTML, the browser would still refuse to run it. GitHub
        Pages cannot send headers, so the policy is a meta tag, before anything loads. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' https://huggingface.co/api/daily_papers; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The papers that shaped AI</title>
   <meta name="description" content="Landmark AI papers in timelines, from earliest to latest, each with a note on why it mattered.">
@@ -28,10 +28,27 @@
         <input id="search" type="search" autocomplete="off" placeholder="Title, author, topic or year">
         <p id="search-status" role="status"></p>
       </form>
+      <p id="fresh-link" hidden>Looking for something new? See the <a href="#fresh">fresh papers</a>.</p>
     </div>
     <nav id="map" aria-label="Tracks"></nav>
   </header>
 
   <main id="papers" tabindex="-1"></main>
+
+  <!-- Outside main, because search, progress and the timelines do not cover it. -->
+  <section id="fresh" aria-labelledby="fresh-name" hidden>
+    <header>
+      <h2 id="fresh-name">Fresh papers</h2>
+      <p>What Hugging Face readers upvoted in the last 30 days. Upvotes show interest,
+        not importance, and tracks are guessed from keywords.</p>
+    </header>
+    <div class="controls">
+      <button id="fresh-refresh" type="button">Refresh</button>
+      <label>Track <select id="fresh-track"></select></label>
+    </div>
+    <p id="fresh-status" role="status"></p>
+    <p id="fresh-problem" class="notice" role="alert" hidden></p>
+    <ol id="fresh-list" role="list"></ol>
+  </section>
 </body>
 </html>

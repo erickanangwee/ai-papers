@@ -1,17 +1,17 @@
 // What:  pure functions over the curated catalog: validate, sort and search.
 // Why:   data/papers.json is edited by hand, so mistakes must be loud and early,
 //        and order and search are easiest to trust when tested without a page.
-// Where: used by the tests, scripts/check-links.mjs and later src/ui.js. No DOM,
+// Where: used by the tests, scripts/check-links.mjs, src/fresh.js and src/ui.js. No DOM,
 //        files or network here, so the same code runs in Node and in the browser.
 
 const TRACK_TEXT = ['id', 'name', 'blurb'];
 const PAPER_TEXT = ['id', 'track', 'title', 'authors', 'date', 'url', 'why'];
 
-const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
-const isText = (value) => typeof value === 'string' && value.trim() !== '';
+export const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+export const isText = (value) => typeof value === 'string' && value.trim() !== '';
 
 // Accepts YYYY, YYYY-MM or YYYY-MM-DD, and only dates that exist.
-function isDate(text) {
+export function isDate(text) {
   if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(text)) return false;
   const full = text + '0000-01-01'.slice(text.length); // "2015-12" -> "2015-12-01"
   const parsed = new Date(`${full}T00:00:00Z`);

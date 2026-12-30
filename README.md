@@ -39,6 +39,16 @@ Then run them. They start their own server, so port 3000 can stay in use:
 npm run test:browser
 ```
 
+## Fresh papers
+
+Refresh, at the bottom of the page, loads recent papers from Hugging Face. The
+last good list is kept in the browser. If Hugging Face changes its format, the
+page says so: compare a live answer with `test/fixtures/daily-papers.json`, then
+fix `readEntry` in `src/fresh.js`.
+
+Track tags come from each track's `keywords` in `data/papers.json`. A keyword
+matches the start of a word, so `agent` also finds "agents".
+
 ## Add a paper
 
 Add an entry to `papers` in `data/papers.json`:
@@ -71,6 +81,7 @@ npm run check-links
 | `data/papers.json` | Curated tracks and papers |
 | `src/catalog.js` | Validates, sorts and searches the catalog |
 | `src/progress.js` | Loads, saves and counts read marks |
+| `src/fresh.js` | Fetches, checks, tags and saves the fresh papers |
 | `src/ui.js` | Builds the page; the only file that touches the DOM |
 | `scripts/serve.mjs` | Local development server |
 | `scripts/check-links.mjs` | Compares each paper with its source |

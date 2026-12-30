@@ -1,11 +1,12 @@
 // What:  builds the page from the catalog and reacts to search and read marks.
-// Why:   it is the only file that touches the DOM, so the logic in catalog.js and
-//        progress.js can be tested without a browser.
-// Where: loaded by index.html, tested by e2e/ui.spec.js. The page is built once.
+// Why:   it is the only file that touches the DOM, so the logic in catalog.js,
+//        progress.js and fresh.js can be tested without a browser.
+// Where: loaded by index.html, tested by e2e/. The timelines are built once.
 //        After that, only attributes and counts change, so keyboard focus and
 //        scroll position are never lost to a rebuild.
 
 import { searchPapers, sortPapers, validateCatalog } from './catalog.js';
+import { OTHER, arxivUrl, fetchFeed, loadFeed, saveFeed } from './fresh.js';
 import { STORAGE_KEY, countRead, loadRead, saveRead, withMark } from './progress.js';
 
 const byId = (id) => document.getElementById(id);
@@ -24,9 +25,9 @@ function el(tag, props = {}, ...children) {
   return element;
 }
 
-const showProblem = (text) => {
-  byId('problem').textContent = text;
-  byId('problem').hidden = text === '';
+const showProblem = (text, id = 'problem') => {
+  byId(id).textContent = text;
+  byId(id).hidden = text === '';
 };
 
 // ---- Building ----
@@ -94,6 +95,82 @@ function buildTrack(track, entries) {
   dots.ariaHidden = 'true';
   const link = el('a', { href: `#${id}` }, track.name, dots);
   return { entries, section, link, row: el('li', {}, link), href: `#${id}`, count, bar };
+}
+
+// ---- Fresh papers ----
+
+const formatDay = (day) =>
+  new Date(`${day}T00:00:00Z`).toLocaleDateString('en', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const formatTime = (time) => new Date(time).toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' });
+
+const buildFreshPaper = ({ id, title, authors, listed, upvotes }, trackName) => el('li', {},
+  el('p', { className: 'votes' }, el('strong', {}, upvotes.toLocaleString('en')), upvotes === 1 ? ' upvote' : ' upvotes'),
+  el('div', {},
+    el('h3', {}, el('a', { href: arxivUrl(id) }, title)),
+    el('p', { className: 'authors' }, authors),
+    el('p', {}, `${trackName} · listed ${formatDay(listed)}`)));
+
+function startFresh(tracks) {
+  const names = new Map([...tracks.map(({ id, name }) => [id, name]), [OTHER, 'Other']]);
+  // A saved feed may name a track that has since been removed.
+  const nameOf = ({ track }) => names.get(track) ?? names.get(OTHER);
+  const [button, menu] = [byId('fresh-refresh'), byId('fresh-track')];
+  menu.append(el('option', { value: '' }, 'All tracks'),
+    ...[...names.values()].map((name) => el('option', { value: name }, name)));
+
+  let feed = null; // the last good list, kept on screen when a refresh fails
+  let loading = false;
+
+  function showFeed() {
+    if (feed === null) {
+      byId('fresh-status').textContent = 'Nothing loaded yet. Refresh gets the list from huggingface.co.';
+      return;
+    }
+    const { papers, skipped, loadedAt } = feed;
+    const shown = papers.filter((paper) => menu.value === '' || nameOf(paper) === menu.value);
+    byId('fresh-list').replaceChildren(...shown.map((paper) => buildFreshPaper(paper, nameOf(paper))));
+    byId('fresh-status').textContent = [
+      menu.value === '' ? `${papers.length} papers` : `${shown.length} of ${papers.length} papers`,
+      `loaded ${formatTime(loadedAt)}`,
+      ...(skipped > 0 ? [`${skipped} unreadable ${skipped === 1 ? 'entry' : 'entries'} left out`] : []),
+    ].join(', ') + '.';
+  }
+
+  async function refresh() {
+    if (loading) return;
+    loading = true;
+    showProblem('', 'fresh-problem');
+    byId('fresh-status').textContent = 'Loading…';
+    let problem = '';
+    try {
+      feed = await fetchFeed(tracks);
+      try {
+        saveFeed(getStorage, feed);
+      } catch (error) {
+        console.warn(error);
+        problem = 'This browser couldn’t save this list. It will be gone when you reload or close this page.';
+      }
+    } catch (error) {
+      console.error(error);
+      problem = `${error.message} ${feed === null
+        ? 'Try Refresh again later. The timelines above still work.'
+        : `This is the older list from ${formatTime(feed.loadedAt)}.`}`;
+    }
+    loading = false;
+    showFeed();
+    showProblem(problem, 'fresh-problem');
+  }
+
+  try {
+    feed = loadFeed(getStorage);
+  } catch (error) {
+    console.warn(error); // only a copy is lost, and Refresh replaces it
+  }
+  showFeed();
+  // The button is never disabled, because that would drop keyboard focus.
+  button.addEventListener('click', refresh);
+  menu.addEventListener('change', showFeed);
+  byId('fresh').hidden = byId('fresh-link').hidden = false;
 }
 
 // ---- Running ----
@@ -177,6 +254,7 @@ function start({ tracks, papers: unsorted }) {
   addEventListener('pageshow', ({ persisted }) => {
     if (persisted) reload();
   });
+  startFresh(tracks);
   // The browser looked for a shared link's track before it existed, so go there now.
   if (location.hash) byId(location.hash.slice(1))?.scrollIntoView();
 }

@@ -107,8 +107,8 @@ progress::-webkit-progress-bar { background: var(--line); }
 progress::-webkit-progress-value { background: var(--ink); }
 progress::-moz-progress-bar { background: var(--ink); }
 
-section ol { position: relative; }
-section ol::before {
+main ol { position: relative; }
+main ol::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 88px;
@@ -139,6 +139,30 @@ h3 { font-size: 1.35rem; font-weight: 650; line-height: 1.25; }
 .mark:has(:checked) { background: var(--ink); color: #fff; }
 .mark :checked { accent-color: #2be3a0; }
 
+/* ---- Fresh papers: ranked by votes, not time, so no gradient ---- */
+
+#fresh-link { margin-top: 12px; }
+#fresh { margin: 0 var(--edge); padding: 56px 0 96px; border-top: 2px solid var(--ink); }
+.controls { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-bottom: 12px; }
+.controls label { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 600; }
+.controls button, .controls select {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.controls button { background: var(--ink); color: #fff; font-weight: 600; }
+.controls button:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+#fresh .notice { max-width: 62ch; margin: 12px 0; }
+#fresh h3 { overflow-wrap: anywhere; }
+.votes { color: var(--quiet); font-size: 0.85rem; line-height: 1.2; text-align: right; }
+.votes strong { display: block; color: var(--ink); font-size: 1.5rem; }
+
 /* ---- Narrower screens ---- */
 
 @media (max-width: 980px) {
@@ -153,7 +177,10 @@ h3 { font-size: 1.35rem; font-weight: 650; line-height: 1.25; }
   .axis span:first-child { transform: translateX(-7px); }
   .axis span:last-child { transform: translateX(calc(-100% + 7px)); }
 
-  section ol::before { left: 0; }
-  section li { grid-template-columns: minmax(0, 1fr); row-gap: 8px; padding-left: 32px; }
+  main ol::before { left: 0; }
+  section li { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  main li { padding-left: 32px; }
+  .votes { text-align: left; }
+  .votes strong { display: inline; }
   time { text-align: left; }
 }

@@ -1,0 +1,992 @@
+{
+  "2026-12": [
+    {
+      "paper": {
+        "id": "2612.22573",
+        "authors": [
+          {
+            "name": "Yao Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Shijie Lian",
+            "hidden": false
+          },
+          {
+            "name": "Bin Yu",
+            "hidden": false
+          },
+          {
+            "name": "Haishan Liu",
+            "hidden": false
+          },
+          {
+            "name": "Changti Wu",
+            "hidden": false
+          },
+          {
+            "name": "Hang Phung",
+            "hidden": false
+          },
+          {
+            "name": "Zheng Hu",
+            "hidden": false
+          },
+          {
+            "name": "Kai Hu",
+            "hidden": false
+          },
+          {
+            "name": "Yichao Du",
+            "hidden": false
+          },
+          {
+            "name": "Zhirui Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Zhaoyang Zeng",
+            "hidden": false
+          },
+          {
+            "name": "Yu Wu",
+            "hidden": false
+          },
+          {
+            "name": "Kai Chen",
+            "hidden": false
+          }
+        ],
+        "publishedAt": "2026-12-14T00:00:00.000Z",
+        "submittedOnDailyAt": "2026-12-16T00:00:00.000Z",
+        "title": "360°-JEPA: Latent Prediction Is All You Need",
+        "summary": "Can plain pretrained visual encoders master 360^circ panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid. Exploiting this exact ray correspondence, 360^circ-JEPA adapts unmodified visual encoders to unlabeled panoramas via a remarkably simple objective---predicting momentum-teacher representations along aligned physical rays, instantiated as either continuous embeddings or learned prototype distributions. One pass over 85k panoramas takes just 1.5 GPU-hours, leaves deployment inference cost unchanged, and more than doubles polar semantic retention while boosting depth accuracy by over 10 points on DINOv3-L. Disentangling target form from coordinate transport reveals that predicting already visible rays across rotated frames drives most of the gain by directly suppressing projection-induced feature drift. Without task priors or architectural customization, the same recipe improves rotated segmentation across 15 of 16 diverse pretrained backbones---and even upgrades task-distilled panoramic encoders---while scaling monotonically across six DINOv3 capacities from 21M to 6.7B parameters to reach 54.98 upright and 54.49 rotated mIoU, virtually closing the orientation gap. Finally, we introduce 360RepBench, evaluating frozen representations across 14 perception, geometric, and restoration tracks powered by our 30,000-pair PanoEnhance-10K dataset.",
+        "upvotes": 303
+      },
+      "publishedAt": "2026-12-13T19:00:00.000Z",
+      "title": "360°-JEPA: Latent Prediction Is All You Need"
+    },
+    {
+      "paper": {
+        "id": "2612.41291",
+        "authors": [
+          {
+            "name": "Yuanhang Xiao",
+            "hidden": true
+          },
+          {
+            "name": "Weijia Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Qiyi Wang",
+            "hidden": false
+          },
+          {
+            "name": "Dongming Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Zetao Lian",
+            "hidden": false
+          },
+          {
+            "name": "Ruiqi Chen",
+            "hidden": false
+          },
+          {
+            "name": "Yuhang Tian",
+            "hidden": false
+          },
+          {
+            "name": "Haozhe Wang",
+            "hidden": false
+          },
+          {
+            "name": "Haotian Ren",
+            "hidden": false
+          },
+          {
+            "name": "Honglin Lin",
+            "hidden": false
+          },
+          {
+            "name": "Huanxuan Liao",
+            "hidden": false
+          },
+          {
+            "name": "Zichen Xu",
+            "hidden": false
+          },
+          {
+            "name": "Xiatao Sun",
+            "hidden": false
+          },
+          {
+            "name": "Shuo Lu",
+            "hidden": false
+          },
+          {
+            "name": "Yunyi Yang",
+            "hidden": false
+          },
+          {
+            "name": "Juanxi Tian",
+            "hidden": false
+          },
+          {
+            "name": "Runkun Chen",
+            "hidden": false
+          },
+          {
+            "name": "Liyang Li",
+            "hidden": false
+          },
+          {
+            "name": "Jianyong Xia",
+            "hidden": false
+          },
+          {
+            "name": "Guangyue Peng",
+            "hidden": false
+          },
+          {
+            "name": "Cheng Yang",
+            "hidden": false
+          },
+          {
+            "name": "Fanjunduo Wei",
+            "hidden": false
+          },
+          {
+            "name": "Shijie Guo",
+            "hidden": false
+          },
+          {
+            "name": "Ellis Xu",
+            "hidden": false
+          },
+          {
+            "name": "Qiuhe Hong",
+            "hidden": false
+          },
+          {
+            "name": "Yanjie Liang",
+            "hidden": false
+          },
+          {
+            "name": "Chenxin Li",
+            "hidden": false
+          },
+          {
+            "name": "Ming Xu",
+            "hidden": false
+          },
+          {
+            "name": "Shubo Li",
+            "hidden": false
+          },
+          {
+            "name": "Zequn Xie",
+            "hidden": false
+          },
+          {
+            "name": "Haoyang Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Guanyu Jiang",
+            "hidden": false
+          },
+          {
+            "name": "Qiliang Liang",
+            "hidden": false
+          },
+          {
+            "name": "Shuwen Xu",
+            "hidden": false
+          },
+          {
+            "name": "Haodong Li",
+            "hidden": false
+          },
+          {
+            "name": "Zhenheng Tang",
+            "hidden": false
+          },
+          {
+            "name": "Yanjun Zhao",
+            "hidden": false
+          },
+          {
+            "name": "Hao Wang",
+            "hidden": false
+          },
+          {
+            "name": "Bo Yue",
+            "hidden": false
+          },
+          {
+            "name": "Xianpan Zhou",
+            "hidden": false
+          },
+          {
+            "name": "Dubing Chen",
+            "hidden": false
+          },
+          {
+            "name": "Zihan Wang",
+            "hidden": false
+          },
+          {
+            "name": "Weijie Wang",
+            "hidden": false
+          },
+          {
+            "name": "Pyuyi Chufeng Huang",
+            "hidden": false
+          },
+          {
+            "name": "Yifan Zhou",
+            "hidden": false
+          },
+          {
+            "name": "Hongbo Wang",
+            "hidden": false
+          },
+          {
+            "name": "Tianfu Wang",
+            "hidden": false
+          },
+          {
+            "name": "Hongshan Lin",
+            "hidden": false
+          },
+          {
+            "name": "Junwei He",
+            "hidden": false
+          },
+          {
+            "name": "Jianye Pang",
+            "hidden": false
+          },
+          {
+            "name": "Junyi Zhu",
+            "hidden": false
+          },
+          {
+            "name": "Yunhao Zhuang",
+            "hidden": false
+          },
+          {
+            "name": "Zenghao Guan",
+            "hidden": false
+          },
+          {
+            "name": "Wei Feng",
+            "hidden": false
+          },
+          {
+            "name": "Chunji Lv",
+            "hidden": false
+          },
+          {
+            "name": "Songhan Zuo",
+            "hidden": false
+          },
+          {
+            "name": "Xinyi Huang",
+            "hidden": false
+          },
+          {
+            "name": "Yuchen Li",
+            "hidden": false
+          },
+          {
+            "name": "Xiuyuan Zhu",
+            "hidden": false
+          },
+          {
+            "name": "Zihao Ji",
+            "hidden": false
+          },
+          {
+            "name": "Muzhen Cai",
+            "hidden": false
+          },
+          {
+            "name": "Siyuan Liang",
+            "hidden": false
+          },
+          {
+            "name": "Yuan Liu",
+            "hidden": false
+          },
+          {
+            "name": "Hao Wang",
+            "hidden": false
+          },
+          {
+            "name": "Haoning Xu",
+            "hidden": false
+          },
+          {
+            "name": "Xuanyi Liu",
+            "hidden": false
+          },
+          {
+            "name": "Junlong Li",
+            "hidden": false
+          },
+          {
+            "name": "Wenkui Yang",
+            "hidden": false
+          },
+          {
+            "name": "Yuzhe Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Liyang Gao",
+            "hidden": false
+          },
+          {
+            "name": "Quan He",
+            "hidden": false
+          },
+          {
+            "name": "Siyuan Qiu",
+            "hidden": false
+          },
+          {
+            "name": "Juntao Li",
+            "hidden": false
+          },
+          {
+            "name": "Yupu Wang",
+            "hidden": false
+          },
+          {
+            "name": "Meng Liu",
+            "hidden": false
+          },
+          {
+            "name": "Ziyi Guo",
+            "hidden": false
+          },
+          {
+            "name": "Dehan Li",
+            "hidden": false
+          },
+          {
+            "name": "Jun Feng",
+            "hidden": false
+          },
+          {
+            "name": "Xiao Cui",
+            "hidden": false
+          },
+          {
+            "name": "Chenyue Wang",
+            "hidden": false
+          },
+          {
+            "name": "Junhao Shi",
+            "hidden": false
+          },
+          {
+            "name": "Bizhe Bai",
+            "hidden": false
+          },
+          {
+            "name": "Dongyang Chen",
+            "hidden": false
+          },
+          {
+            "name": "Jialin Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Yuzheng Xu",
+            "hidden": false
+          },
+          {
+            "name": "Yifan Jiang",
+            "hidden": false
+          },
+          {
+            "name": "Jiehang Zhong",
+            "hidden": false
+          },
+          {
+            "name": "Diandian Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Donghao Zhou",
+            "hidden": false
+          },
+          {
+            "name": "Yanzhe Liang",
+            "hidden": false
+          },
+          {
+            "name": "Chen Huang",
+            "hidden": false
+          },
+          {
+            "name": "Yucong Sun",
+            "hidden": false
+          },
+          {
+            "name": "Haojie Hu",
+            "hidden": false
+          },
+          {
+            "name": "Youxin Jiang",
+            "hidden": false
+          }
+        ],
+        "publishedAt": "2026-12-27T00:00:00.000Z",
+        "submittedOnDailyAt": "2026-12-25T00:00:00.000Z",
+        "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+        "summary": "Coding agents now build playable 3D games over many turns of dialogue, where users add new requirements and revise or withdraw earlier ones. When a feature disappears, the agent may have followed a request to remove it or broken it while adding something else. Testing only the latest request can miss the loss. Reusing every earlier test can penalize a change the user requested.\n  We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. We track when each requirement takes effect, changes or expires. The rules still in force at each saved build determine what to test and what each test should expect. We rank agents on the delivered games and replay selected tests across builds to determine when failures first appear and whether requested changes persist.\n  Among 25 agent configurations, the top two switched places when we added tests for earlier requirements still in force. We evaluated 1,525 builds with both earlier and final-turn tests. Of the 53 that passed every final-turn test, 25 failed at least one earlier test. We traced the failures in 18 of these 25 builds back through earlier versions: in 17, the defect persisted from the first checkpoint we tested through delivery. None of these replays confirmed a regression. In a separate study of 19 rule changes, 72 of 76 runs met the new rule when it took effect. All 72 met it at every subsequent check through delivery.",
+        "upvotes": 258
+      },
+      "publishedAt": "2026-12-26T19:00:00.000Z",
+      "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements"
+    },
+    {
+      "paper": {
+        "id": "2612.23279",
+        "authors": [
+          {
+            "name": "Kirill Borodin",
+            "hidden": false
+          },
+          {
+            "name": "Maxim Maslov",
+            "hidden": false
+          },
+          {
+            "name": "Vasilii Kudryavtsev",
+            "hidden": false
+          },
+          {
+            "name": "German Berezin",
+            "hidden": false
+          },
+          {
+            "name": "Ksenia Lysikova",
+            "hidden": false
+          },
+          {
+            "name": "Nikita Vasiliev",
+            "hidden": false
+          },
+          {
+            "name": "Ivan Viakhirev",
+            "hidden": false
+          },
+          {
+            "name": "Grach Mkrtchian",
+            "hidden": false
+          }
+        ],
+        "publishedAt": "2026-12-14T00:00:00.000Z",
+        "submittedOnDailyAt": "2026-12-18T00:00:00.000Z",
+        "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+        "summary": "Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deeper AASIST graph back-end, trained on 26,000 hours from 42 corpora in more than 40 languages. We evaluate it on 15 public test benchmarks, plus five new Arabic, Russian and dysarthric ones. On the 15, AASIST4 reaches a pooled EER of 4.05%, four times lower than the best released detector scored on all of them (16.3%), and it is the best system on 16 of the 20 test sets. It stays below 1% EER on ten benchmarks, and even under strong noise and time stretching it is more accurate than any released system on clean audio. A study of more than 80 trained models explains why: the front-end matters most; training data, not architecture, accounts for the gap to released systems; augmentation is essential (without it, pooled EER rises by 59%); and KAN layers do not help at scale. Transfer experiments and failure analysis locate what remains hard: unseen generator families, adversarial filtering, unit selection and commercial voices. To make progress measurable, we introduce the Speech Anti-Spoofing Arena, an open leaderboard of 76 systems on 34 datasets, and three new benchmarks: LRLspoof (66 languages), EchoOfDysarthria (dysarthric speech) and RuASD (Russian under realistic channels). We release the model, code, data and the Arena.",
+        "upvotes": 256
+      },
+      "publishedAt": "2026-12-13T19:00:00.000Z",
+      "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks"
+    },
+    {
+      "paper": {
+        "id": "2612.39766",
+        "authors": [
+          {
+            "name": "Yuxuan Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Yiwen Xie",
+            "hidden": false
+          },
+          {
+            "name": "Haoxiang Cao",
+            "hidden": false
+          },
+          {
+            "name": "Shaoyong Li",
+            "hidden": false
+          },
+          {
+            "name": "Hao Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Dingjie Song",
+            "hidden": false
+          },
+          {
+            "name": "Junwen Miao",
+            "hidden": false
+          },
+          {
+            "name": "Tianlin Qu",
+            "hidden": false
+          },
+          {
+            "name": "Xinyang Bai",
+            "hidden": false
+          },
+          {
+            "name": "Yuxuan Wu",
+            "hidden": false
+          },
+          {
+            "name": "Jiarong Liang",
+            "hidden": false
+          },
+          {
+            "name": "Songcheng Cai",
+            "hidden": false
+          },
+          {
+            "name": "Qiulin Shang",
+            "hidden": false
+          },
+          {
+            "name": "Qiqi Lin",
+            "hidden": false
+          },
+          {
+            "name": "Rui-Jie Zhu",
+            "hidden": false
+          },
+          {
+            "name": "Cong Wei",
+            "hidden": false
+          },
+          {
+            "name": "Ruoxi Ning",
+            "hidden": false
+          },
+          {
+            "name": "Ziyang Wu",
+            "hidden": false
+          },
+          {
+            "name": "Yubo Wang",
+            "hidden": false
+          },
+          {
+            "name": "Cheng Luo",
+            "hidden": false
+          },
+          {
+            "name": "Haowen Xue",
+            "hidden": false
+          },
+          {
+            "name": "Yanfu Chen",
+            "hidden": false
+          },
+          {
+            "name": "Yulin Qiu",
+            "hidden": false
+          },
+          {
+            "name": "Liya Zhu",
+            "hidden": false
+          },
+          {
+            "name": "Zonglin Wu",
+            "hidden": false
+          },
+          {
+            "name": "Yipeng Zhu",
+            "hidden": false
+          },
+          {
+            "name": "Xinrui Qin",
+            "hidden": false
+          },
+          {
+            "name": "Xiangchao Chen",
+            "hidden": false
+          },
+          {
+            "name": "Zelin Zhao",
+            "hidden": false
+          },
+          {
+            "name": "Zining Huang",
+            "hidden": false
+          },
+          {
+            "name": "Yueyang Wang",
+            "hidden": false
+          },
+          {
+            "name": "Zehao Jin",
+            "hidden": false
+          },
+          {
+            "name": "Wenlong Deng",
+            "hidden": false
+          },
+          {
+            "name": "Jingyuan Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Mingyang Gao",
+            "hidden": false
+          },
+          {
+            "name": "Jingzhe Ding",
+            "hidden": false
+          },
+          {
+            "name": "Xingwei Qu",
+            "hidden": false
+          },
+          {
+            "name": "Jiajun Shi",
+            "hidden": false
+          },
+          {
+            "name": "Keming Wu",
+            "hidden": false
+          },
+          {
+            "name": "Ziyan Jiang",
+            "hidden": false
+          },
+          {
+            "name": "Weicheng Gu",
+            "hidden": false
+          },
+          {
+            "name": "Xian Wu",
+            "hidden": false
+          },
+          {
+            "name": "Xueguang Ma",
+            "hidden": false
+          },
+          {
+            "name": "Wentao Ma",
+            "hidden": false
+          },
+          {
+            "name": "Yi Lu",
+            "hidden": false
+          },
+          {
+            "name": "Yuyu Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Jimmy Lin",
+            "hidden": false
+          },
+          {
+            "name": "Haodong Duan",
+            "hidden": false
+          },
+          {
+            "name": "Rui Meng",
+            "hidden": false
+          },
+          {
+            "name": "Ge Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Dongfu Jiang",
+            "hidden": false
+          },
+          {
+            "name": "Wenhu Chen",
+            "hidden": false
+          },
+          {
+            "name": "Ping Nie",
+            "hidden": false
+          },
+          {
+            "name": "Shen Yan",
+            "hidden": false
+          },
+          {
+            "name": "Kelsey R. Allen",
+            "hidden": false
+          }
+        ],
+        "publishedAt": "2026-12-23T00:00:00.000Z",
+        "submittedOnDailyAt": "2026-12-24T00:00:00.000Z",
+        "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+        "summary": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior. The agent can revisit the reference website throughout development but has no access to its source code. We evaluate reconstructions using 46,916 hidden tests covering page responses, visual fidelity, multi-step interactions, and state persistence across restarts. Across eight frontier models, overall test pass rates range from 7.3% to 26.1%. The best-performing model, Claude Opus 5.5, passes 71.2% of tests for individual page responses but only 21.8% of tests for interactive workflows. Our trajectory analysis reveals three failure modes: (1) underexploration, (2) failure to implement observed behavior, and (3) early stopping despite substantial time remaining. Agents fail to reproduce 89.7% of the stateful workflows they explore on the reference websites. In a separate experiment on 18 websites, providing Grok 4.6 with human exploration traces increases its mean per-site score from 2.8% to 9.8%. These findings suggest that both discovering how a website works and translating that understanding into working code remain significant challenges for current AI agents. Code and data are available on the project page: https://website-bench.com/",
+        "upvotes": 245
+      },
+      "publishedAt": "2026-12-22T19:00:00.000Z",
+      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?"
+    },
+    {
+      "paper": {
+        "id": "2612.37536",
+        "authors": [
+          {
+            "name": "Heng You",
+            "hidden": false
+          },
+          {
+            "name": "Jinyi Liu",
+            "hidden": false
+          },
+          {
+            "name": "Haoran Li",
+            "hidden": false
+          },
+          {
+            "name": "Yuanliang Zhu",
+            "hidden": false
+          },
+          {
+            "name": "Hao Wei",
+            "hidden": false
+          },
+          {
+            "name": "Xiaoyong Chen",
+            "hidden": false
+          },
+          {
+            "name": "Qiyu Wu",
+            "hidden": false
+          },
+          {
+            "name": "Dong Li",
+            "hidden": false
+          },
+          {
+            "name": "Yan Zheng",
+            "hidden": false
+          },
+          {
+            "name": "Jianye Hao",
+            "hidden": false
+          }
+        ],
+        "publishedAt": "2026-12-22T00:00:00.000Z",
+        "submittedOnDailyAt": "2026-12-24T00:00:00.000Z",
+        "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+        "summary": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost. We present MemoraX-Text-Writer-1.0 (MemoraX W1), a family of dedicated memory-writing models built on Qwen3.5-9B, together with the EvalFramework end-to-end evaluation framework and the MemoraX-MemBench private benchmark. Our models use a unified five-field protocol to produce structured, traceable memories. A content-driven multi-route data pipeline provides supervision for two-stage training. Supervised fine-tuning first produces an SFT model, followed by two sequential reinforcement learning phases that use the same reward formulation combining downstream answer quality with an output-length penalty. The first phase places greater emphasis on answer quality to obtain Quality Writer; the second continues from Quality Writer and places greater emphasis on output-length control to obtain Efficient Writer. On the three internal monitoring sets, the Efficient Writer reduces the total number of serialized memory tokens across valid outputs by 52.1% relative to Quality Writer, while mean offline QA decreases by 3.13 points. During evaluation, we hold the answer model and judge fixed, and assess performance on the private benchmark and eight public benchmarks. Across private and public evaluations, the highest score in each setting is achieved by a MemorySystem instance using either Quality Writer or Efficient Writer. Finally, offline experiments on quality-efficiency unification show that directional preference optimization followed by dual-teacher offline distillation enables a single dense model to switch between Quality and Efficient modes through a system prompt, providing a direction for future deployment.",
+        "upvotes": 229
+      },
+      "publishedAt": "2026-12-21T19:00:00.000Z",
+      "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents"
+    }
+  ],
+  "2026-11": [
+    {
+      "paper": {
+        "id": "2611.18397",
+        "authors": [
+          {
+            "name": "Run Luo",
+            "hidden": false
+          },
+          {
+            "name": "Kuan Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Qi Deng",
+            "hidden": false
+          },
+          {
+            "name": "Yukun Chen",
+            "hidden": false
+          },
+          {
+            "name": "Zhihao Yang",
+            "hidden": false
+          },
+          {
+            "name": "Yufei Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Renrong Hu",
+            "hidden": false
+          },
+          {
+            "name": "Yi Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Guiyu Ma",
+            "hidden": false
+          },
+          {
+            "name": "Tianyu Fan",
+            "hidden": false
+          },
+          {
+            "name": "Longze Chen",
+            "hidden": false
+          },
+          {
+            "name": "Hao Sun",
+            "hidden": false
+          },
+          {
+            "name": "Jiaming Li",
+            "hidden": false
+          },
+          {
+            "name": "Jiaming Yang",
+            "hidden": false
+          },
+          {
+            "name": "Xiaohao Liu",
+            "hidden": false
+          },
+          {
+            "name": "Tao Tan",
+            "hidden": false
+          },
+          {
+            "name": "Minzheng Wang",
+            "hidden": false
+          },
+          {
+            "name": "Hangtian Jia",
+            "hidden": false
+          },
+          {
+            "name": "Shuai Yuan",
+            "hidden": false
+          },
+          {
+            "name": "Lvdi Wang",
+            "hidden": false
+          },
+          {
+            "name": "Xiao Liu",
+            "hidden": false
+          },
+          {
+            "name": "Chao Ma",
+            "hidden": false
+          },
+          {
+            "name": "Yuting Zou",
+            "hidden": false
+          },
+          {
+            "name": "Yinhe Zheng",
+            "hidden": false
+          },
+          {
+            "name": "Xiaobo Xia",
+            "hidden": false
+          },
+          {
+            "name": "Dawei Jiang",
+            "hidden": false
+          },
+          {
+            "name": "Shaoqing Ren",
+            "hidden": false
+          }
+        ],
+        "publishedAt": "2026-11-13T00:00:00.000Z",
+        "submittedOnDailyAt": "2026-11-16T00:00:00.000Z",
+        "title": "Gamer: A Generalist Vision-Language-Action Foundation Model for Long-Horizon Real-Time Game Agent",
+        "summary": "We introduce Gamer, a generalist agent framework built for long-horizon tasks in complex interactive environments. Its end-to-end architecture combines perception, memory management, and multi-step reasoning. A shared training and deployment pipeline supports interaction with both conventional 2D graphical interfaces and complex 3D simulated worlds. We first continue pre-training on a dataset constructed from tens of thousands of hours of device-level keyboard and mouse interaction. These trajectories span simulated games and embodied environments, allowing the model to learn environmental dynamics across both physical and virtual domains. Sparse-thinking instruction tuning then substantially reduces redundant computation while preserving the reasoning needed for complex decisions. We train the policy for long-horizon interaction with a stable multi-turn reinforcement learning method that addresses finite context windows, accumulated rollout errors, and sparse rewards. For real-time interaction, a cloud-edge inference engine serves numerous simulated game environments concurrently, supports unbounded-context execution, and keeps online inference latency low. Across multiple challenging 3D open-world games, Gamer demonstrates solid generalization and operational efficiency comparable to skilled players. It also achieves competitive results on a range of conventional 2D game benchmarks. These results suggest that even repetitive keyboard and mouse trajectories can support substantial gains from scaling data and learning algorithms. Training on these trajectories helps Gamer learn complex skills more steadily in environments with both physical and digital properties. This approach offers a path toward generalist agents that can interact across digital and physical worlds.",
+        "upvotes": 177
+      },
+      "publishedAt": "2026-11-12T19:00:00.000Z",
+      "title": "Gamer: A Generalist Vision-Language-Action Foundation Model for Long-Horizon Real-Time Game Agent"
+    },
+    {
+      "paper": {
+        "id": "2611.35081",
+        "authors": [
+          {
+            "name": "Mingxiao Li",
+            "hidden": false
+          },
+          {
+            "name": "Zhijian Shu",
+            "hidden": false
+          },
+          {
+            "name": "Wei Yin",
+            "hidden": false
+          },
+          {
+            "name": "Jiawei Xu",
+            "hidden": false
+          },
+          {
+            "name": "Mingkai Jia",
+            "hidden": false
+          },
+          {
+            "name": "Alan Liang",
+            "hidden": false
+          },
+          {
+            "name": "Zhizhou Zhong",
+            "hidden": false
+          },
+          {
+            "name": "Shiyao Li",
+            "hidden": false
+          },
+          {
+            "name": "Dongyue Lu",
+            "hidden": false
+          },
+          {
+            "name": "Liang Yue",
+            "hidden": false
+          },
+          {
+            "name": "Zeyuan Xu",
+            "hidden": false
+          },
+          {
+            "name": "Kaicheng Zhang",
+            "hidden": false
+          },
+          {
+            "name": "Xiao-Xiao Long",
+            "hidden": false
+          },
+          {
+            "name": "Lingdong Kong",
+            "hidden": false
+          },
+          {
+            "name": "Qian Zhang",
+            "hidden": false
+          }
+        ],
+        "publishedAt": "2026-11-25T00:00:00.000Z",
+        "submittedOnDailyAt": "2026-11-30T00:00:00.000Z",
+        "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
+        "summary": "World-action models promise to turn predictive scene representations directly into driving decisions. Deploying these models on real vehicles requires processing multi-camera context and long-horizon dynamics within the onboard computation budget. The planner must also retrieve the right evidence as its trajectory hypothesis evolves. We introduce EponaX, which scales world-action modeling by rethinking how driving evidence is represented and converted into action. Our approach preserves fine-grained visual evidence, compresses calibrated surround observations into a compact multi-view representation, and jointly models these visual features with semantically aligned structured navigation. Predicting future appearance, geometry, and semantics during training encourages the shared backbone to encode long-horizon scene dynamics, while deployment retains only the trajectory pathway. For action generation, EponaX couples a compact trajectory latent with the complete backbone hierarchy, while TrajLoop updates block-local conditions as the trajectory hypothesis evolves. Trained on approximately 35K hours of real-world driving data, EponaX achieves 91.9 PDMS on NAVSIM v1 before GRPO and 92.5 PDMS after GRPO. On NAVSIM v2, it achieves 91.8 EPDMS on navtest after GRPO and a combined 48.3 EPDMS on navhard. EponaX sustains onboard planning at 10 Hz over approximately 240 km across four urban routes, averaging 3-5 safety-related driver interventions per 100 km.",
+        "upvotes": 117
+      },
+      "publishedAt": "2026-11-24T19:00:00.000Z",
+      "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World"
+    }
+  ]
+}

@@ -1,25 +1,12 @@
 // Integration tests: the real page, data and dev server in a real browser. Only
 // failures that cannot be produced on demand (blocked storage, no network) are faked.
-import { test as base, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createSiteServer } from '../scripts/serve.mjs';
+import { ROOT, test } from './server.js';
 
-const ROOT = join(import.meta.dirname, '..');
 const { tracks, papers } = JSON.parse(readFileSync(join(ROOT, 'data', 'papers.json'), 'utf8'));
 const KEY = 'ai-papers:read';
-
-const test = base.extend({
-  // Each worker gets its own server on a free port, so port 3000 is never touched.
-  siteURL: [async ({}, use) => {
-    const server = createSiteServer(ROOT);
-    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-    await use(`http://127.0.0.1:${server.address().port}`);
-    server.closeAllConnections();
-    await new Promise((resolve) => server.close(resolve));
-  }, { scope: 'worker' }],
-  baseURL: async ({ siteURL }, use) => use(siteURL),
-});
 
 const items = (page) => page.locator('main li');
 const track = (page, name) => page.getByRole('region', { name, exact: true });
