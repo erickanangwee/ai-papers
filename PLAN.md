@@ -7,7 +7,8 @@ Status: planned 2026-12-28. Session 1 done 2026-12-30. Session 2 done
 2026-12-30, paper list approved. Session 3 done 2026-12-30. Session 4
 done 2026-12-30. Session 5 done 2026-12-30. Session 6 done
 2026-12-31: the site is live. Session 7 done 2026-12-31:
-98 papers are live.
+98 papers are live. Session 8 done 2026-12-31: scratch and Playwright temp files
+removed; the test browser and `node_modules/` kept for the early-pick reviews.
 
 ## Decisions
 
@@ -346,6 +347,21 @@ other 9 are the ones listed under Session 2. All 167 Node and 92 browser tests p
 ### Session 8: clean-up
 - Run the `cleanup-session` skill against the table below.
 - Test the README steps from a fresh clone.
+
+**Result, 2026-12-31:** verified, then about 1 GB of temporary files removed.
+
+- A fresh clone of `fb81901` passed all 167 Node and 94 browser tests, and
+  `npm start` served the page. `npm run check-links`: 89 ok, 9 by hand, 0 broken.
+- The nine site files online are identical to that commit. `PLAN.md`,
+  `package.json` and `scripts/serve.mjs` return 404.
+- The repo has no deploy keys, secrets, variables, webhooks or caches. A search of
+  the git history for common key formats found none. Published build files expire
+  after a day.
+- Removed: this session's scratch files, six scratch folders from earlier sessions,
+  and Playwright's temp profile and transform cache. Running the browser tests
+  recreates `%TEMP%/playwright-transform-cache` (under 1 MB, safe to delete).
+- Kept on purpose: everything in the table below.
+- README fix: `--only-shell` avoids downloading a full browser the tests never use.
 
 ## Resources to clean up
 

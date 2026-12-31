@@ -30,8 +30,11 @@ This covers the logic, data and server. The browser tests need a one-time setup:
 
 ```bash
 npm ci
-npx playwright install chromium
+npx playwright install --only-shell chromium
 ```
+
+`--only-shell` skips the full browser window, which the tests never open. That
+cuts the space used from about 1 GB to about 330 MB.
 
 Then run them. They start their own server, so port 3000 can stay in use:
 
