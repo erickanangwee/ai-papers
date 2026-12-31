@@ -14,7 +14,7 @@ the workflow is written, but not yet proven on GitHub.
 |---|---|
 | Hosting | GitHub Pages, public static site |
 | Refresh | Separate Fresh feed; it never changes the curated timelines |
-| Launch scope | 60-80 papers in 12 tracks |
+| Launch scope | 60-80 papers in 12 tracks; the limit rises to 100 in Session 7 |
 | Look | Bright, bold gradients with an editorial feel |
 | Personal features | Read/unread, progress per track, search, "why it mattered" note |
 | Left out | Login, PDF hosting, personal notes, ratings |
@@ -254,7 +254,30 @@ Choices:
 - Actions are pinned to commits, so updates are manual.
 - Commits use GitHub's no-reply address, so no personal email is published.
 
-### Session 7: clean-up
+### Session 7: recent papers
+
+**Why:** 74 of the 77 papers are from 2023 or earlier, and eight tracks stop in
+2023. Fresh covers only the last 30 days, so 2024 to late 2026 is nearly missing.
+
+- Agree the rules before searching:
+  - The limit is 100 papers. It is a ceiling, not a target.
+  - A paper from 2024 onward needs evidence of influence: wide adoption, follow-up
+    work, or many citations for its age. Record that evidence here.
+  - Decide when a paper is new enough to be an "early pick", meaning its
+    influence is not settled yet.
+- Search for candidates in every track; do not rely on memory. Review each track's
+  end date, but leave a track alone if nothing recent qualifies.
+- Starting candidates, not yet checked: Llama 3, DeepSeek-V3, DeepSeekMath (GRPO),
+  SWE-agent, Stable Diffusion 3, SAM 2, GraphRAG. Reconsider the papers left out
+  in Session 2.
+- You approve the list before it goes into `data/papers.json`.
+- Tests first: at most 100 papers; an optional `early` field that must be `true`
+  when present; a browser test that the "Early pick" label shows on those papers only.
+- Add the label and the papers, then run `npm run check-links`.
+- **Done when:** you have approved the list, every new link is checked, tests pass,
+  and the live site shows the new papers with their labels.
+
+### Session 8: clean-up
 - Run the `cleanup-session` skill against the table below.
 - Test the README steps from a fresh clone.
 
