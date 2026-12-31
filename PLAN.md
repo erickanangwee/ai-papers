@@ -5,8 +5,8 @@ run from earliest to latest, and a separate "Fresh" feed refreshes live.
 
 Status: planned 2026-12-28. Session 1 done 2026-12-30. Session 2 done
 2026-12-30, paper list approved. Session 3 done 2026-12-30. Session 4
-done 2026-12-30. Session 5 done 2026-12-30. Session 6 in progress:
-the workflow is written, but not yet proven on GitHub.
+done 2026-12-30. Session 5 done 2026-12-30. Session 6 done
+2026-12-31: the site is live.
 
 ## Decisions
 
@@ -239,11 +239,21 @@ tests pass at both 1280 and 390 pixels wide.
 - **Done when:** the public URL works, including refresh, and a failing test
   blocks deployment.
 
-**Progress, 2026-12-31:** the workflow is written. Still to do:
+**Result, 2026-12-31:** live at <https://erickanangwee.github.io/ai-papers/>.
 
-- [ ] Create the repo, select GitHub Actions as the Pages source, and push.
-- [ ] Open the public URL, tick a paper, reload, and click Refresh.
-- [ ] Push a failing test and confirm that deploy is skipped and the site stays up.
+- [x] Create the repo, select GitHub Actions as the Pages source, and push.
+- [x] Open the public URL, tick a paper, reload, and click Refresh. Checked by
+  script in Chromium at 1280 and 390 pixels wide: 77 papers, the mark survived,
+  and Refresh loaded 100 papers from the real API.
+- [x] Compare the published files with the pushed commit: identical, and
+  `PLAN.md`, `package.json` and `scripts/` are not published.
+- [x] Push a failing test and confirm that deploy is skipped and the site stays up.
+  Commit `1f067c2`, run 52916891287: test failed, deploy was skipped, no new
+  deployment was created, and the live site still passed the checks above.
+- [x] Revert that commit and confirm that publishing recovers. Commit `ef1456a`,
+  run 52917149729: all tests passed, deploy ran, and the live files match the commit.
+
+Not checked: Firefox and Safari. Try both by hand.
 
 Choices:
 
@@ -289,5 +299,5 @@ Add a row in the session that creates the resource.
 |---|---|---|---|
 | `%LOCALAPPDATA%/ms-playwright` | Playwright test browser, 329 MB | Session 4 | `npx playwright uninstall`, before deleting `node_modules/` |
 | `node_modules/` | Playwright package, ignored by git | Session 4 | Delete the folder; `npm ci` restores it |
-
-Expected later: the GitHub repo and Pages site (Session 6, normally kept).
+| GitHub | Public repo `erickanangwee/ai-papers` | Session 6 | Normally kept. Settings > General > Delete this repository |
+| GitHub Pages | The public site | Session 6 | Normally kept. Settings > Pages > Unpublish site |
