@@ -263,7 +263,9 @@ function start({ tracks, papers: unsorted }) {
 
 async function loadCatalog() {
   // No leading slash: GitHub Pages serves the site from a subfolder.
-  const response = await fetch('data/papers.json');
+  // GitHub Pages lets browsers reuse files for 10 minutes. no-cache asks first whether
+  // the list has changed, so new papers show up as soon as they are published.
+  const response = await fetch('data/papers.json', { cache: 'no-cache' });
   if (!response.ok) throw new Error(`data/papers.json answered HTTP ${response.status}`);
   return validateCatalog(await response.json());
 }

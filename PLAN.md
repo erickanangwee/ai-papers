@@ -6,8 +6,8 @@ run from earliest to latest, and a separate "Fresh" feed refreshes live.
 Status: planned 2026-12-28. Session 1 done 2026-12-30. Session 2 done
 2026-12-30, paper list approved. Session 3 done 2026-12-30. Session 4
 done 2026-12-30. Session 5 done 2026-12-30. Session 6 done
-2026-12-31: the site is live. Session 7 built 2026-12-31: list approved,
-not yet published.
+2026-12-31: the site is live. Session 7 done 2026-12-31:
+98 papers are live.
 
 ## Decisions
 
@@ -337,7 +337,9 @@ abstracts, not full papers. Numbers in the last column are arXiv IDs.
 limit are in. `npm run check-links` matched 89 papers and found none broken; the
 other 9 are the ones listed under Session 2. All 167 Node and 92 browser tests pass.
 
-- [ ] Push, then confirm that the live site shows 98 papers and three labels.
+- [x] Push, then confirm that the live site shows 98 papers and three labels.
+  Commit `16f69b1`, run 52958939342. Checked by script in Chromium at 1280 and 390
+  pixels wide; a read mark survived a reload, and Refresh loaded 100 papers.
 - [ ] Review the early picks when they turn one: on-policy self-distillation
   2027-01-26, Drifting 2027-02-04, DeepSeek-V4 2027-04-26.
 
