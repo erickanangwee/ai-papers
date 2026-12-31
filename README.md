@@ -39,6 +39,17 @@ Then run them. They start their own server, so port 3000 can stay in use:
 npm run test:browser
 ```
 
+## Publish it
+
+Push to `main`. `.github/workflows/publish.yml` runs every test, then publishes
+the site to GitHub Pages. If a test fails, nothing is published and the last good
+version stays online. Progress shows in the repo's Actions tab.
+
+A new copy of the repo needs one setting first: Settings > Pages > Source >
+GitHub Actions. On the GitHub Free plan the repo must be public.
+
+To undo a bad release, run `git revert <commit>` and push.
+
 ## Fresh papers
 
 Refresh, at the bottom of the page, loads recent papers from Hugging Face. The
@@ -85,5 +96,6 @@ npm run check-links
 | `src/ui.js` | Builds the page; the only file that touches the DOM |
 | `scripts/serve.mjs` | Local development server |
 | `scripts/check-links.mjs` | Compares each paper with its source |
+| `.github/workflows/publish.yml` | Tests, then publishes to GitHub Pages |
 | `test/` | Logic, data and server tests |
 | `e2e/` | Browser tests, set up by `playwright.config.js` |

@@ -1,0 +1,60 @@
+# What:  tests every push to main, then publishes the site to GitHub Pages.
+# Why:   deploy needs test, so a failing test leaves the last good site online.
+# Where: run by GitHub Actions. Settings > Pages > Source must be "GitHub Actions".
+#
+# Actions are pinned to commits, because a tag can be moved to different code.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+
+permissions: {} # each job asks for only what it needs
+
+concurrency:
+  group: pages
+  cancel-in-progress: false # let a running deployment finish
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # npm packages run below and must not find a token
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm test
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:browser
+
+  # Holds the publishing rights, so it never installs or runs npm packages.
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write # create the deployment
+      id-token: write # prove to Pages that this workflow made it
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Only the site itself. test/publish.test.js compares this with serve.mjs.
+      - run: |
+          mkdir _site
+          cp -r index.html styles.css src data fonts _site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

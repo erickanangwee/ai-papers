@@ -5,7 +5,8 @@ run from earliest to latest, and a separate "Fresh" feed refreshes live.
 
 Status: planned 2026-12-28. Session 1 done 2026-12-30. Session 2 done
 2026-12-30, paper list approved. Session 3 done 2026-12-30. Session 4
-done 2026-12-30. Session 5 done 2026-12-30. Next: Session 6.
+done 2026-12-30. Session 5 done 2026-12-30. Session 6 in progress:
+the workflow is written, but not yet proven on GitHub.
 
 ## Decisions
 
@@ -71,6 +72,8 @@ To promote a fresh paper into a timeline, add it to `data/papers.json`.
 - All 100 IDs in the sampled page were arXiv IDs.
 - The arXiv API sent no cross-origin header, so a browser cannot read it directly.
 - Semantic Scholar returned HTTP 429 without an API key.
+- GitHub Pages works with public repos on the Free plan; private repos need a
+  paid plan (GitHub Docs, checked 2026-12-30).
 - arXiv asks for at most one API request every three seconds, encourages linking
   to abstract pages, and restricts re-hosting PDFs.
 
@@ -79,7 +82,6 @@ To promote a fresh paper into a timeline, add it to `data/papers.json`.
 - The Hugging Face endpoint keeps its current shape. We have not found a
   stability promise, so `fresh.js` checks every field it uses.
 - Upvotes are a fair signal of interest. They do not measure importance.
-- Your GitHub plan needs a public repo for Pages. Confirm in Session 6.
 
 ### Alternatives rejected
 
@@ -236,6 +238,21 @@ tests pass at both 1280 and 390 pixels wide.
   minimal permissions.
 - **Done when:** the public URL works, including refresh, and a failing test
   blocks deployment.
+
+**Progress, 2026-12-31:** the workflow is written. Still to do:
+
+- [ ] Create the repo, select GitHub Actions as the Pages source, and push.
+- [ ] Open the public URL, tick a paper, reload, and click Refresh.
+- [ ] Push a failing test and confirm that deploy is skipped and the site stays up.
+
+Choices:
+
+- The test job runs npm packages but can only read the repo. The deploy job can
+  publish but runs no npm packages.
+- `test/publish.test.js` fails if the published files differ from those the dev
+  server serves. `e2e/publish.spec.js` loads the site from `/ai-papers/`, as Pages does.
+- Actions are pinned to commits, so updates are manual.
+- Commits use GitHub's no-reply address, so no personal email is published.
 
 ### Session 7: clean-up
 - Run the `cleanup-session` skill against the table below.

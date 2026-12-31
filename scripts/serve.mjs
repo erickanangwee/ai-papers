@@ -12,8 +12,8 @@ const PORT = 3000;
 const HOST = '127.0.0.1'; // this machine only, not the local network
 
 // Only these are part of the site. Everything else (PLAN.md, .git, tests) gets
-// a 404. Keep this in step with what the Session 6 workflow deploys.
-const SITE_ENTRIES = new Set(['index.html', 'styles.css', 'src', 'data', 'fonts']);
+// a 404. test/publish.test.js checks that publish.yml deploys the same list.
+export const SITE_ENTRIES = new Set(['index.html', 'styles.css', 'src', 'data', 'fonts']);
 
 const CONTENT_TYPES = {
   '.html': 'text/html; charset=utf-8',
