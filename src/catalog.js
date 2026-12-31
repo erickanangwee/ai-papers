@@ -35,12 +35,13 @@ function trackProblems(track) {
 
 // The isText checks avoid reporting the same blank field twice.
 function paperProblems(paper, trackIds) {
-  const { track, date, url } = paper;
+  const { track, date, url, early } = paper;
   return [
     ...textProblems(paper, PAPER_TEXT),
     ...(isText(track) && !trackIds.has(track) ? [`unknown track "${track}"`] : []),
     ...(isText(date) && !isDate(date) ? [`date "${date}" must be a real YYYY, YYYY-MM or YYYY-MM-DD`] : []),
     ...(isText(url) && !isHttps(url) ? [`url must be a full https:// address, got "${url}"`] : []),
+    ...(early === undefined || early === true ? [] : ['early must be true or left out']),
   ];
 }
 

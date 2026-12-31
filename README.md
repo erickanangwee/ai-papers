@@ -70,6 +70,11 @@ Add an entry to `papers` in `data/papers.json`:
 - `id` must be unique. Never change it later, because saved reading progress
   refers to it.
 - `authors` uses surnames: `A`, `A and B`, or `A et al.` for three or more.
+- `early` is optional. Add `"early": true` to show the "Early pick" label on a paper
+  less than 12 months old. Leave it out otherwise, and remove it once the paper
+  meets the evidence rule in [PLAN.md](PLAN.md).
+
+The catalog holds at most 100 papers.
 
 Then check it against its source. This needs the network and takes a few seconds:
 

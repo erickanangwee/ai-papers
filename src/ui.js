@@ -75,6 +75,8 @@ function buildPaper(paper, scale, onMark) {
     el('div', {},
       el('h3', {}, el('a', { href: paper.url }, paper.title)),
       el('p', { className: 'authors' }, paper.authors),
+      ...(paper.early ? [el('p', { className: 'early' },
+        el('strong', {}, 'Early pick'), ' Too new to know its lasting influence.')] : []),
       el('p', {}, paper.why)),
     el('label', { className: 'mark' }, checkbox, 'Read'));
   return { paper, item, checkbox, dot: place(el('span', { className: 'dot' }), scale(yearOf(paper))) };

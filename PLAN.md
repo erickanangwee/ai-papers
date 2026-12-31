@@ -287,6 +287,53 @@ Choices:
 - **Done when:** you have approved the list, every new link is checked, tests pass,
   and the live site shows the new papers with their labels.
 
+**Rules, agreed 2026-12-31:**
+
+- From 2024 onward, a paper needs at least 1,000 OpenAlex citations and one named
+  example of other work building on it.
+- An early pick was first released less than 12 months ago (in 2026 for this
+  review). It needs two independent examples instead of the citations. The label is
+  set by hand: review it when the paper turns one, then remove the label or the paper.
+- No limit per track. 100 papers in all.
+
+**Proposed list, 2026-12-31, waiting for approval:** 21 papers, making 98.
+Citations were read from OpenAlex on that day. Adoption was read from arXiv
+abstracts, not full papers. Numbers in the last column are arXiv IDs.
+
+| Paper | arXiv | Track | Citations | Built on by |
+|---|---|---|---|---|
+| KAN | [2404.19756](https://arxiv.org/abs/2404.19756) | foundations | 5,284 | 2406.02918 (U-KAN) builds an image model from KAN layers |
+| SAM 2 | [2408.00714](https://arxiv.org/abs/2408.00714) | vision | 7,758 | 2408.08870 (SAM2-UNet) uses it as an encoder |
+| VGGT | [2503.11651](https://arxiv.org/abs/2503.11651) | vision | 3,514 | 2505.12549 (VGGT-SLAM) builds a mapping system on it |
+| Mamba-2 | [2405.21060](https://arxiv.org/abs/2405.21060) | transformers | 2,857 | 2411.15242 (Zamba2) is a model family built on it |
+| Llama 3 | [2407.21783](https://arxiv.org/abs/2407.21783) | llms | 34,049 | 2411.15124 (Tulu 3) trains further from Llama 3.1 |
+| DeepSeek-V3 | [2412.19437](https://arxiv.org/abs/2412.19437) | llms | 10,674 | 2511.11505 speeds up a converted V3 architecture |
+| DeepSeek-V4 (early) | [2606.19348](https://arxiv.org/abs/2606.19348) | llms | 2,254 | 2607.20145 trains it further; 2609.24698 adapts faster decoding to it |
+| Alignment faking | [2412.14093](https://arxiv.org/abs/2412.14093) | alignment | 1,363 | 2506.18032 studies which models do it and why |
+| Scaling sparse autoencoders | [2406.04093](https://arxiv.org/abs/2406.04093) | alignment | 1,318 | 2410.20526 (Llama Scope) modifies its TopK design |
+| DeepSeekMath (GRPO) | [2402.03300](https://arxiv.org/abs/2402.03300) | reasoning | 15,031 | 2503.06749 (Vision-R1) trains with GRPO |
+| On-policy self-distillation (early) | [2601.18734](https://arxiv.org/abs/2601.18734) | reasoning | 911 | 2607.24447 and 2611.19273 each extend OPSD |
+| SWE-agent | [2405.15793](https://arxiv.org/abs/2405.15793) | agents | 4,871 | 2408.14354 (SWE-bench-java) uses it as the test agent |
+| OSWorld | [2404.07972](https://arxiv.org/abs/2404.07972) | agents | 2,479 | 2501.12326 (UI-TARS) reports results on it |
+| GraphRAG | [2404.16130](https://arxiv.org/abs/2404.16130) | retrieval | 4,472 | 2608.13050 applies Microsoft GraphRAG to security reports |
+| Search-R1 | [2503.09516](https://arxiv.org/abs/2503.09516) | retrieval | 2,121 | 2602.19526 (Search-R1++) extends it |
+| Stable Diffusion 3 | [2403.03206](https://arxiv.org/abs/2403.03206) | diffusion | 6,605 | 2505.05470 (Flow-GRPO) trains SD3.5, its successor |
+| VAR | [2404.02905](https://arxiv.org/abs/2404.02905) | diffusion | 1,508 | 2411.10433 (M-VAR) extends it |
+| Drifting (early) | [2602.04770](https://arxiv.org/abs/2602.04770) | diffusion | 231 | 2605.12183 speeds it up; 2603.28498 applies it to medical scans |
+| OpenVLA | [2406.09246](https://arxiv.org/abs/2406.09246) | multimodal | 6,355 | 2412.10345 (TraceVLA) fine-tunes it |
+| Genie | [2402.15391](https://arxiv.org/abs/2402.15391) | rl | 1,751 | 2409.06445 (GenieRedux) reimplements it |
+| Mixtral | [2401.04088](https://arxiv.org/abs/2401.04088) | efficiency | 5,353 | 2403.01851 adapts it to Chinese |
+
+- Below 1,000 citations: Muon (932), ColPali (745), Emergent Misalignment (574).
+- Qualify on citations but left out as close to a listed paper: Qwen3, SAM 3, DAPO,
+  π0, OpenHands, DeepSeek-V2.
+- Left out in Session 2 and still out: VGG, T5, StyleGAN, DiT, DrQA, STaR, Deep
+  Compression, QLoRA. They are from before 2024, so they do not fill this gap.
+- OpenAlex without a key has a small daily budget shared by the network. It ran out
+  after the counts were collected. Semantic Scholar answered HTTP 429.
+
+**Built so far:** the `early` field, its label, the 100-paper limit, and their tests.
+
 ### Session 8: clean-up
 - Run the `cleanup-session` skill against the table below.
 - Test the README steps from a fresh clone.

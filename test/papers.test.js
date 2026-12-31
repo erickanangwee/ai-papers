@@ -13,9 +13,9 @@ test('papers.json passes validation', async () => {
   validateCatalog(await load());
 });
 
-test('papers.json has at least 60 papers, and papers in all 12 tracks', async () => {
+test('papers.json has 60 to 100 papers, and papers in all 12 tracks', async () => {
   const { tracks, papers } = await load();
-  assert.ok(papers.length >= 60, `only ${papers.length} papers`);
+  assert.ok(papers.length >= 60 && papers.length <= 100, `${papers.length} papers`);
   assert.equal(tracks.length, 12);
   const used = new Set(papers.map((paper) => paper.track));
   assert.deepEqual(tracks.map((track) => track.id).filter((id) => !used.has(id)), []);

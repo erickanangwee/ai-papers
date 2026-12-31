@@ -7,6 +7,7 @@ import { ROOT, test } from './server.js';
 
 const { tracks, papers } = JSON.parse(readFileSync(join(ROOT, 'data', 'papers.json'), 'utf8'));
 const KEY = 'ai-papers:read';
+const visionTotal = papers.filter((paper) => paper.track === 'vision').length;
 
 const items = (page) => page.locator('main li');
 const track = (page, name) => page.getByRole('region', { name, exact: true });
@@ -34,6 +35,18 @@ test('every paper links to its own source', async ({ page }) => {
   const links = await page.locator('main h3 a').evaluateAll((all) =>
     all.map((link) => [link.textContent, link.getAttribute('href')]));
   expect(Object.fromEntries(links)).toEqual(Object.fromEntries(papers.map(({ title, url }) => [title, url])));
+});
+
+// The data is changed on its way to the page, so this holds whichever papers are early.
+test('only papers marked early show the "Early pick" label', async ({ page }) => {
+  const early = ['Adam: A Method for Stochastic Optimization', 'Segment Anything'];
+  await page.route('**/data/papers.json', (route) => route.fulfill({ json: {
+    tracks,
+    papers: papers.map(({ early: _, ...paper }) => (early.includes(paper.title) ? { ...paper, early: true } : paper)),
+  } }));
+  await open(page);
+  const labelled = items(page).filter({ has: page.getByText('Early pick', { exact: true }) });
+  await expect(labelled.locator('h3')).toHaveText(early);
 });
 
 test('search filters papers, tracks and the map, and clearing it restores them', async ({ page }) => {
@@ -73,7 +86,7 @@ test('read marks and counts survive a reload, and can be undone', async ({ page 
   await readBox(page, 'Segment Anything').click();
   const check = async (done) => {
     await expect(readBox(page, 'Segment Anything')).toBeChecked({ checked: done === 1 });
-    await expect(track(page, 'Vision')).toContainText(`${done} of 7 read`);
+    await expect(track(page, 'Vision')).toContainText(`${done} of ${visionTotal} read`);
     await expect(page.getByRole('banner')).toContainText(`${done} of ${papers.length} read`);
   };
   await check(1);
@@ -110,7 +123,7 @@ test('blocked storage gives a warning, and marks still work until the page close
   await open(page);
   await expect(page.getByText('isn’t saving your read marks')).toBeVisible();
   await readBox(page, 'Segment Anything').click();
-  await expect(track(page, 'Vision')).toContainText('1 of 7 read');
+  await expect(track(page, 'Vision')).toContainText(`1 of ${visionTotal} read`);
 });
 
 test('full storage gives a warning and keeps every unsaved mark on the page', async ({ page }) => {
@@ -121,7 +134,7 @@ test('full storage gives a warning and keeps every unsaved mark on the page', as
   await readBox(page, 'Segment Anything').click();
   await expect(page.getByText('isn’t saving your read marks')).toBeVisible();
   await readBox(page, 'Deep Residual Learning for Image Recognition').click();
-  await expect(track(page, 'Vision')).toContainText('2 of 7 read');
+  await expect(track(page, 'Vision')).toContainText(`2 of ${visionTotal} read`);
 });
 
 test('corrupt storage gives a warning that goes away after the next save', async ({ page }) => {
@@ -184,7 +197,7 @@ test('works by keyboard alone, with a visible focus ring', async ({ page }) => {
   await page.keyboard.type('segment anything');
   await page.keyboard.press('Enter'); // moves to the results
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: 'Segment Anything' })).toBeFocused();
+  await expect(page.getByRole('link', { name: 'Segment Anything', exact: true })).toBeFocused();
   expect(await ring()).toBeGreaterThanOrEqual(2);
   await page.keyboard.press('Tab');
   await page.keyboard.press('Space');

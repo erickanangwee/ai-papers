@@ -83,6 +83,17 @@ for (const url of ['http://arxiv.org/abs/1', 'javascript:alert(1)', '//arxiv.org
   });
 }
 
+test('accepts a paper marked early', () => {
+  assert.doesNotThrow(() => validateCatalog(withPaper({ early: true })));
+});
+
+// "early": false could work, but one spelling per meaning keeps the file easy to search.
+for (const early of [false, 'true', 1, null]) {
+  test(`rejects early: ${JSON.stringify(early)}`, () => {
+    assert.throws(() => validateCatalog(withPaper({ early })), /early must be true or left out/);
+  });
+}
+
 test('reports every problem at once', () => {
   assert.throws(() => validateCatalog(withPaper({ date: 'soon', url: 'nope', track: 'x' })),
     (error) => ['date', 'url', 'unknown track'].every((text) => error.message.includes(text)));

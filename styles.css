@@ -121,6 +121,8 @@ section li p { max-width: 62ch; }
 time { font-size: 1.5rem; font-weight: 700; line-height: 1.2; text-align: right; }
 h3 { font-size: 1.35rem; font-weight: 650; line-height: 1.25; }
 .authors { margin: 4px 0 6px; color: var(--quiet); }
+.early { margin-bottom: 6px; font-size: 0.95rem; }
+.early strong { display: inline-block; margin-right: 4px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 650; }
 
 .mark {
   display: flex;
