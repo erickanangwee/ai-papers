@@ -33,6 +33,8 @@ test('common names find their paper in the real catalog', async () => {
   const names = {
     LSTM: 'lstm', PPO: 'ppo', DQN: 'dqn', 'GPT-2': 'gpt-2', 'DALL-E': 'dall-e', RAG: 'rag', AlexNet: 'alexnet',
     ResNet: 'deep-residual-learning', ViT: 'vision-transformer', MoE: 'mixture-of-experts',
+    KAN: 'kan', 'SAM 2': 'sam-2', 'Mamba-2': 'mamba-2', 'Llama 3': 'llama-3', GRPO: 'deepseekmath', OPSD: 'on-policy-self-distillation',
+    GraphRAG: 'graphrag', 'Stable Diffusion 3': 'stable-diffusion-3', VAR: 'visual-autoregressive-modeling', Mixtral: 'mixtral',
   };
   for (const [name, id] of Object.entries(names)) {
     const found = searchPapers(papers, name).map((paper) => paper.id);

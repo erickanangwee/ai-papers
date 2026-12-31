@@ -138,6 +138,15 @@
       "why": "Normalizing the inputs to each layer made training faster and far less sensitive to its settings."
     },
     {
+      "id": "kan",
+      "track": "foundations",
+      "title": "KAN: Kolmogorov-Arnold Networks",
+      "authors": "Liu et al.",
+      "date": "2024-04-30",
+      "url": "https://arxiv.org/abs/2404.19756",
+      "why": "Put learnable functions on a network's connections instead of fixed ones in its neurons, reopening a basic design choice."
+    },
+    {
       "id": "gradient-based-learning-documents",
       "track": "vision",
       "title": "Gradient-Based Learning Applied to Document Recognition",
@@ -199,6 +208,24 @@
       "date": "2023-04-05",
       "url": "https://arxiv.org/abs/2304.02643",
       "why": "A promptable model, trained on over a billion masks, that can outline objects in kinds of images it was never trained on."
+    },
+    {
+      "id": "sam-2",
+      "track": "vision",
+      "title": "SAM 2: Segment Anything in Images and Videos",
+      "authors": "Ravi et al.",
+      "date": "2024-08-01",
+      "url": "https://arxiv.org/abs/2408.00714",
+      "why": "Extended Segment Anything from still images to video, using a memory to follow an object from frame to frame."
+    },
+    {
+      "id": "vggt",
+      "track": "vision",
+      "title": "VGGT: Visual Geometry Grounded Transformer",
+      "authors": "Wang et al.",
+      "date": "2025-03-14",
+      "url": "https://arxiv.org/abs/2503.11651",
+      "why": "Recovered cameras, depth and 3D points from a set of images in one pass, work that usually needed slow step-by-step optimization."
     },
     {
       "id": "lstm",
@@ -264,6 +291,15 @@
       "why": "A serious alternative to attention whose cost grows in line with sequence length instead of with its square."
     },
     {
+      "id": "mamba-2",
+      "track": "transformers",
+      "title": "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality",
+      "authors": "Dao and Gu",
+      "date": "2024-05-31",
+      "url": "https://arxiv.org/abs/2405.21060",
+      "why": "Showed that attention and state space models are closely related, and used the link to build the faster Mamba-2."
+    },
+    {
       "id": "neural-probabilistic-language-model",
       "track": "llms",
       "title": "A Neural Probabilistic Language Model",
@@ -316,6 +352,34 @@
       "date": "2023-02-27",
       "url": "https://arxiv.org/abs/2302.13971",
       "why": "Strong models trained only on public data. Their release to researchers set off a wave of open model development."
+    },
+    {
+      "id": "llama-3",
+      "track": "llms",
+      "title": "The Llama 3 Herd of Models",
+      "authors": "Grattafiori et al.",
+      "date": "2024-07-31",
+      "url": "https://arxiv.org/abs/2407.21783",
+      "why": "Described in detail how a leading open model was built, and gave others a base that many later models build on."
+    },
+    {
+      "id": "deepseek-v3",
+      "track": "llms",
+      "title": "DeepSeek-V3 Technical Report",
+      "authors": "DeepSeek-AI et al.",
+      "date": "2024-12-27",
+      "url": "https://arxiv.org/abs/2412.19437",
+      "why": "Trained a leading open mixture-of-experts model at a reported cost far below what many expected."
+    },
+    {
+      "id": "deepseek-v4",
+      "track": "llms",
+      "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence",
+      "authors": "DeepSeek-AI et al.",
+      "date": "2026-04-26",
+      "url": "https://arxiv.org/abs/2606.19348",
+      "why": "Combined compressed attention with other design changes to make million-token inputs much cheaper to process.",
+      "early": true
     },
     {
       "id": "concrete-problems-ai-safety",
@@ -372,6 +436,24 @@
       "why": "Showed that deliberately planted hidden behavior can survive standard safety training, a warning against trusting that training alone."
     },
     {
+      "id": "scaling-sparse-autoencoders",
+      "track": "alignment",
+      "title": "Scaling and evaluating sparse autoencoders",
+      "authors": "Gao et al.",
+      "date": "2024-06-06",
+      "url": "https://arxiv.org/abs/2406.04093",
+      "why": "Scaled up a way to pull readable features out of a large language model, and proposed ways to measure their quality."
+    },
+    {
+      "id": "alignment-faking",
+      "track": "alignment",
+      "title": "Alignment faking in large language models",
+      "authors": "Greenblatt et al.",
+      "date": "2024-12-18",
+      "url": "https://arxiv.org/abs/2412.14093",
+      "why": "Showed a model selectively complying during training to avoid having its behavior changed."
+    },
+    {
       "id": "chain-of-thought",
       "track": "reasoning",
       "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
@@ -408,6 +490,15 @@
       "why": "On hard math, feedback on each reasoning step worked better than feedback on the final answer alone."
     },
     {
+      "id": "deepseekmath",
+      "track": "reasoning",
+      "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
+      "authors": "Shao et al.",
+      "date": "2024-02-05",
+      "url": "https://arxiv.org/abs/2402.03300",
+      "why": "Introduced GRPO, a simpler reinforcement learning method later used to train DeepSeek-R1 and many other reasoning models."
+    },
+    {
       "id": "test-time-compute",
       "track": "reasoning",
       "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
@@ -424,6 +515,16 @@
       "date": "2025-01-22",
       "url": "https://arxiv.org/abs/2501.12948",
       "why": "Showed that strong reasoning can emerge from reinforcement learning, and shared the recipe and models openly."
+    },
+    {
+      "id": "on-policy-self-distillation",
+      "track": "reasoning",
+      "title": "Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models",
+      "authors": "Zhao et al.",
+      "date": "2026-01-26",
+      "url": "https://arxiv.org/abs/2601.18734",
+      "why": "Let one model be both teacher and student: the teacher sees the solution, the student only the question. Known as OPSD.",
+      "early": true
     },
     {
       "id": "webgpt",
@@ -480,6 +581,24 @@
       "why": "Tested models on real bugs from real projects, and became a standard yardstick for coding agents."
     },
     {
+      "id": "osworld",
+      "track": "agents",
+      "title": "OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments",
+      "authors": "Xie et al.",
+      "date": "2024-04-11",
+      "url": "https://arxiv.org/abs/2404.07972",
+      "why": "Tested agents on open-ended tasks in real desktop software, and became a common yardstick for computer use."
+    },
+    {
+      "id": "swe-agent",
+      "track": "agents",
+      "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+      "authors": "Yang et al.",
+      "date": "2024-05-06",
+      "url": "https://arxiv.org/abs/2405.15793",
+      "why": "Showed that tools designed for a language model, not a person, make it much better at fixing real code."
+    },
+    {
       "id": "term-specificity",
       "track": "retrieval",
       "title": "A Statistical Interpretation of Term Specificity and Its Application in Retrieval",
@@ -534,6 +653,24 @@
       "why": "Found that models often miss facts in the middle of a long input, so what you retrieve and where you put it both matter."
     },
     {
+      "id": "graphrag",
+      "track": "retrieval",
+      "title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+      "authors": "Edge et al.",
+      "date": "2024-04-24",
+      "url": "https://arxiv.org/abs/2404.16130",
+      "why": "Turned documents into a graph with summaries, so a model can answer questions about a whole collection. Known as GraphRAG."
+    },
+    {
+      "id": "search-r1",
+      "track": "retrieval",
+      "title": "Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning",
+      "authors": "Jin et al.",
+      "date": "2025-03-12",
+      "url": "https://arxiv.org/abs/2503.09516",
+      "why": "Used reinforcement learning to teach a model when and what to search while it reasons."
+    },
+    {
       "id": "vae",
       "track": "diffusion",
       "title": "Auto-Encoding Variational Bayes",
@@ -586,6 +723,34 @@
       "date": "2022-07-26",
       "url": "https://arxiv.org/abs/2207.12598",
       "why": "A simple way to make images follow their prompt more closely, at the cost of some variety."
+    },
+    {
+      "id": "stable-diffusion-3",
+      "track": "diffusion",
+      "title": "Scaling Rectified Flow Transformers for High-Resolution Image Synthesis",
+      "authors": "Esser et al.",
+      "date": "2024-03-05",
+      "url": "https://arxiv.org/abs/2403.03206",
+      "why": "Showed that rectified flow and a transformer scale well for text-to-image generation. The paper behind Stable Diffusion 3."
+    },
+    {
+      "id": "visual-autoregressive-modeling",
+      "track": "diffusion",
+      "title": "Visual Autoregressive Modeling: Scalable Image Generation via Next-Scale Prediction",
+      "authors": "Tian et al.",
+      "date": "2024-04-03",
+      "url": "https://arxiv.org/abs/2404.02905",
+      "why": "Generated images from coarse to fine instead of patch by patch, helping autoregressive models rival diffusion. Known as VAR."
+    },
+    {
+      "id": "drifting",
+      "track": "diffusion",
+      "title": "Generative Modeling via Drifting",
+      "authors": "Deng et al.",
+      "date": "2026-02-04",
+      "url": "https://arxiv.org/abs/2602.04770",
+      "why": "Moved the gradual refinement of diffusion into training, so an image can be generated in a single step.",
+      "early": true
     },
     {
       "id": "show-and-tell",
@@ -651,6 +816,15 @@
       "why": "LLaVA used text-only GPT-4 to write its training examples, an accessible recipe for assistants that can see."
     },
     {
+      "id": "openvla",
+      "track": "multimodal",
+      "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+      "authors": "Kim et al.",
+      "date": "2024-06-13",
+      "url": "https://arxiv.org/abs/2406.09246",
+      "why": "Gave robotics an open model that turns images and instructions into robot actions, and that others can fine-tune."
+    },
+    {
       "id": "temporal-differences",
       "track": "rl",
       "title": "Learning to predict by the methods of temporal differences",
@@ -714,6 +888,15 @@
       "why": "Planned ahead without being told the rules, by learning its own model of what matters."
     },
     {
+      "id": "genie",
+      "track": "rl",
+      "title": "Genie: Generative Interactive Environments",
+      "authors": "Bruce et al.",
+      "date": "2024-02-23",
+      "url": "https://arxiv.org/abs/2402.15391",
+      "why": "Learned playable worlds from unlabelled internet videos, without ever being told which actions were taken."
+    },
+    {
       "id": "distillation",
       "track": "efficiency",
       "title": "Distilling the Knowledge in a Neural Network",
@@ -766,6 +949,15 @@
       "date": "2022-11-30",
       "url": "https://arxiv.org/abs/2211.17192",
       "why": "A small model drafts and the large model checks, which gives faster output without changing its distribution."
+    },
+    {
+      "id": "mixtral",
+      "track": "efficiency",
+      "title": "Mixtral of Experts",
+      "authors": "Jiang et al.",
+      "date": "2024-01-08",
+      "url": "https://arxiv.org/abs/2401.04088",
+      "why": "Released a strong open mixture-of-experts model that uses only part of its weights for each token."
     }
   ]
 }

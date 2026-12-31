@@ -6,7 +6,8 @@ run from earliest to latest, and a separate "Fresh" feed refreshes live.
 Status: planned 2026-12-28. Session 1 done 2026-12-30. Session 2 done
 2026-12-30, paper list approved. Session 3 done 2026-12-30. Session 4
 done 2026-12-30. Session 5 done 2026-12-30. Session 6 done
-2026-12-31: the site is live.
+2026-12-31: the site is live. Session 7 built 2026-12-31: list approved,
+not yet published.
 
 ## Decisions
 
@@ -14,7 +15,7 @@ done 2026-12-30. Session 5 done 2026-12-30. Session 6 done
 |---|---|
 | Hosting | GitHub Pages, public static site |
 | Refresh | Separate Fresh feed; it never changes the curated timelines |
-| Launch scope | 60-80 papers in 12 tracks; the limit rises to 100 in Session 7 |
+| Launch scope | 60-80 papers in 12 tracks; raised to at most 100 in Session 7, now 98 |
 | Look | Bright, bold gradients with an editorial feel |
 | Personal features | Read/unread, progress per track, search, "why it mattered" note |
 | Left out | Login, PDF hosting, personal notes, ratings |
@@ -296,7 +297,7 @@ Choices:
   set by hand: review it when the paper turns one, then remove the label or the paper.
 - No limit per track. 100 papers in all.
 
-**Proposed list, 2026-12-31, waiting for approval:** 21 papers, making 98.
+**Approved list, 2026-12-31:** 21 papers, making 98.
 Citations were read from OpenAlex on that day. Adoption was read from arXiv
 abstracts, not full papers. Numbers in the last column are arXiv IDs.
 
@@ -332,7 +333,13 @@ abstracts, not full papers. Numbers in the last column are arXiv IDs.
 - OpenAlex without a key has a small daily budget shared by the network. It ran out
   after the counts were collected. Semantic Scholar answered HTTP 429.
 
-**Built so far:** the `early` field, its label, the 100-paper limit, and their tests.
+**Result, 2026-12-31:** the papers, the `early` field, its label and the 100-paper
+limit are in. `npm run check-links` matched 89 papers and found none broken; the
+other 9 are the ones listed under Session 2. All 167 Node and 92 browser tests pass.
+
+- [ ] Push, then confirm that the live site shows 98 papers and three labels.
+- [ ] Review the early picks when they turn one: on-policy self-distillation
+  2027-01-26, Drifting 2027-02-04, DeepSeek-V4 2027-04-26.
 
 ### Session 8: clean-up
 - Run the `cleanup-session` skill against the table below.
